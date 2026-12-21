@@ -17,4 +17,6 @@ if (-not (Test-Path "data\index\chunks.json")) {
     uv run python scripts/build_index.py
     if ($LASTEXITCODE) { exit 1 }
 }
+uv run python -c "from bnm_rag.reranker import Reranker; Reranker()"
+if ($LASTEXITCODE) { exit 1 }
 Write-Host "Ready. Start the app with: powershell -ExecutionPolicy Bypass -File run.ps1"

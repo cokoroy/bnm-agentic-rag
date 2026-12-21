@@ -7,16 +7,18 @@ import os
 import pandas as pd
 import streamlit as st
 
+from bnm_rag import embedder
 from bnm_rag.agent import run_agent
 from bnm_rag.answering import normal_rag, source_label
 from bnm_rag.config import CLOUD_MODEL, CLOUD_PREFIX, DOCS, EMBED_MODEL, LLM_MODEL
-from bnm_rag.embedder import ollama_models
 from bnm_rag.evaluation import RESULTS_FILE, RETRIEVAL_FILE, load_json
 from bnm_rag.llm import CloudLimitReached, make_llm
 from bnm_rag.pages import page_image
 from bnm_rag.retrieval import get_retriever
 
 AGENTIC, NORMAL, BOTH = "Agentic RAG", "Normal RAG", "Both, side by side"
+LOCAL, CLOUD = "This computer", "Cloud"
+REPO = "https://github.com/cokoroy/bnm-agentic-rag"
 EXAMPLES = [
     "Within how many working days must a complex complaint be resolved?",
     "How long must network device logs be kept, and how often must a cyber drill be held?",
@@ -34,14 +36,8 @@ def retriever():
 
 
 @st.cache_data(ttl=30)
-def available_models() -> list[str]:
-    """Local Ollama models first, then the cloud model if there is a key for it."""
-    local = [m for m in ollama_models() if not m.startswith(EMBED_MODEL)]
-    return local + ([CLOUD_PREFIX + CLOUD_MODEL] if os.getenv("GROQ_API_KEY") else [])
-
-
-def model_label(model: str) -> str:
-    return f"{model.removeprefix(CLOUD_PREFIX)} (cloud)" if model.startswith(CLOUD_PREFIX) else f"{model} (this computer)"
+def local_models() -> list[str]:
+    return [m for m in embedder.ollama_models() if not m.startswith(EMBED_MODEL)]
 
 
 cached_page_image = st.cache_data(max_entries=64)(page_image)
@@ -157,17 +153,24 @@ def percent(values: pd.Series) -> float:
     return 100 * values.astype(bool).mean() if len(values) else float("nan")
 
 
+def where_it_ran(model: str) -> str:
+    return f"{model} ({'cloud' if model == CLOUD_MODEL else 'local'})"
+
+
 def evaluation_tab() -> None:
     rows = pd.DataFrame(load_json(RESULTS_FILE))
     if rows.empty:
         st.info("No results yet. Run: uv run python scripts/evaluate.py")
         return
     tested = sorted(rows["model"].unique(), key=lambda m: m != LLM_MODEL)
-    model = st.radio("Tested model", tested, horizontal=True) if len(tested) > 1 else tested[0]
+    model = st.radio("Tested model", tested, horizontal=True, format_func=where_it_ran) if len(tested) > 1 else tested[0]
+    every_model, total = rows, rows["id"].nunique()
     rows = rows[rows["model"] == model]
     names = {"normal": NORMAL, "agentic": AGENTIC}
     st.subheader("Normal against agentic")
-    st.caption(f"{rows['id'].nunique()} questions, model {model}. Answers are scored by fixed rules, not by another model.")
+    count = rows["id"].nunique()
+    size = f"{count} questions" if count == total else f"The {count} held-out questions of {total}, to fit the free cloud limit"
+    st.caption(f"{size}, model {model}. Answers are scored by fixed rules, not by another model.")
     summary = [
         {
             "Mode": names[mode], "Correct answers": percent(g["correct"]), "Right paragraphs found": percent(g["retrieved"]),
@@ -181,6 +184,14 @@ def evaluation_tab() -> None:
         column_config={c: bar(c) for c in ("Correct answers", "Right paragraphs found", "Right paragraphs cited")}
         | {"Median seconds": st.column_config.NumberColumn(format="%.1f")},
     )
+    answered = [set(g["id"]) for _, g in every_model.groupby(["model", "mode"])]
+    shared = set.intersection(*answered) if len(answered) == 2 * len(tested) else set()
+    if len(tested) > 1 and shared:
+        st.subheader("Every model on the same questions")
+        same = every_model[every_model["id"].isin(shared)].groupby(["model", "mode"])["correct"].sum().unstack().reindex(tested)
+        table = [{"Model": where_it_ran(m), NORMAL: f"{int(r['normal'])} of {len(shared)}", AGENTIC: f"{int(r['agentic'])} of {len(shared)}"} for m, r in same.iterrows()]
+        st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch")
+        st.caption("Only questions that every model has answered in both modes are counted here.")
     st.subheader("Correct answers by question type")
     by_type = rows.assign(mode=rows["mode"].map(names)).groupby(["type", "mode"], sort=False)["correct"].agg(["sum", "count"])
     by_type["score"] = by_type["sum"].astype(int).astype(str) + " of " + by_type["count"].astype(str)
@@ -208,22 +219,36 @@ def evaluation_tab() -> None:
     st.dataframe(detail[["id", "type", "mode", "question", "answer", "correct", "retrieved", "cited", "seconds", "path"]], hide_index=True, width="stretch")
 
 
-def sidebar() -> tuple[str, str, list[str]]:
+def sidebar() -> tuple[str, str | None, list[str], str]:
+    """Returns the mode, the model (None when it cannot run), the documents and why it cannot run."""
+    local, key, problem = local_models(), os.getenv("GROQ_API_KEY"), ""
     with st.sidebar:
         st.title("BNM Compliance Assistant")
         mode = st.radio("Mode", [AGENTIC, NORMAL, BOTH], help="Normal RAG searches once. Agentic RAG plans, checks and retries.")
-        models = available_models()
-        if not models:
-            st.error("No model found. Start Ollama, or add GROQ_API_KEY to .streamlit/secrets.toml, then reload.")
-            st.stop()
-        model = st.selectbox("Model", models, index=models.index(LLM_MODEL) if LLM_MODEL in models else 0, format_func=model_label)
+        place = st.radio(
+            "Run on", [LOCAL, CLOUD], index=0 if local or not key else 1, horizontal=True,
+            help="This computer uses Ollama and is private. Cloud uses Groq and needs no graphics card.",
+        )
+        if place == LOCAL and not local:
+            problem = (
+                "The local model runs in Ollama on your own computer, and this page cannot find it. "
+                f"To run it yourself, follow the [setup steps on GitHub]({REPO}#run-it-on-your-own-computer). "
+                "If you already have, start Ollama and reload. Otherwise, choose **Cloud** in the sidebar."
+            )
+        elif place == CLOUD and not key:
+            problem = (
+                "The cloud model needs a free Groq key. Add a GROQ_API_KEY line to .streamlit/secrets.toml "
+                f"([how to](https://console.groq.com)) and reload, or choose **{LOCAL}** in the sidebar."
+            )
+        models = [] if problem else local if place == LOCAL else [CLOUD_MODEL]
+        model = st.selectbox("Model", models, index=models.index(LLM_MODEL) if LLM_MODEL in models else 0) if models else None
         st.markdown("**Documents**")
         doc_ids = [d.id for d in DOCS.values() if st.checkbox(d.title, value=True, help=f"{d.reference}, issued {d.issued}")]
         if st.button("Clear chat", width="stretch"):
             st.session_state.turns = []
-        place = "Your question and the paragraphs found are sent to the cloud model." if model.startswith(CLOUD_PREFIX) else "Runs fully on this computer."
-        st.caption(f"{place} Not legal advice: check the cited paragraph.")
-    return mode, model, doc_ids
+        privacy = "Runs fully on this computer." if place == LOCAL else "Your question and the paragraphs found are sent to the cloud model."
+        st.caption(f"{privacy} Not legal advice: check the cited paragraph.")
+    return mode, CLOUD_PREFIX + model if model and place == CLOUD else model, doc_ids, problem
 
 
 try:  # Streamlit Cloud keeps the key in its secrets store
@@ -231,12 +256,15 @@ try:  # Streamlit Cloud keeps the key in its secrets store
         os.environ["GROQ_API_KEY"] = key
 except st.errors.StreamlitSecretNotFoundError:
     pass
-mode, model, doc_ids = sidebar()
+mode, model, doc_ids, problem = sidebar()
 
 chat, evaluation = st.tabs(["Chat", "Evaluation"])
 with evaluation:
     evaluation_tab()
 with chat:
+    if problem:
+        st.info(problem)
+        st.stop()
     if not doc_ids:
         st.warning("Tick at least one document in the sidebar.")
         st.stop()

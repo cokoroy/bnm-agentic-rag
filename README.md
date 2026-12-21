@@ -6,27 +6,50 @@ Ask questions about five public Bank Negara Malaysia (BNM) policy documents and 
 
 You can switch between **normal RAG** (one search, one answer) and **agentic RAG** (plan, search, check, retry, answer or refuse), or run both side by side.
 
-## Quick start (Windows)
+## Run it on your own computer
 
-You need [uv](https://docs.astral.sh/uv) and [Ollama](https://ollama.com). Then, in this folder:
+No account or key is needed. The model runs in Ollama on your machine.
+
+**You need**
+
+| | |
+|---|---|
+| Software | [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Ollama](https://ollama.com/download). uv installs Python 3.12 for you |
+| Disk space | About 5 GB: Qwen3 4B 2.5 GB, bge-m3 1.2 GB, reranker 0.3 GB, Python packages 0.7 GB |
+| Memory | Built on a laptop with 14 GB. Close other large apps if you have less than 16 GB |
+| Graphics card | 4 GB of video memory or more is recommended. Without one it runs on the processor, which is slower |
+
+**Windows**
 
 ```powershell
+git clone https://github.com/cokoroy/bnm-agentic-rag.git
+cd bnm-agentic-rag
 powershell -ExecutionPolicy Bypass -File setup.ps1
-```
-
-This installs the Python packages, downloads the models (about 4 GB in total) and builds the search index. Start the app with:
-
-```powershell
 powershell -ExecutionPolicy Bypass -File run.ps1
 ```
 
-Open http://localhost:8599. The first question is slower because the model has to load.
+**Mac and Linux** (the same steps as commands, not yet tested on these systems)
 
-On a laptop, **plug in the charger**. On battery the graphics card slows down and answers take several times longer.
+```bash
+git clone https://github.com/cokoroy/bnm-agentic-rag.git
+cd bnm-agentic-rag
+uv sync
+ollama pull qwen3:4b-instruct
+ollama pull bge-m3
+uv run streamlit run app.py --server.address localhost --server.port 8599
+```
+
+Then open http://localhost:8599. The setup only downloads things: the search index is already in the repository. The first question is slow because the models have to load.
+
+**If something goes wrong**
+
+- *"This page cannot find it"*: Ollama is not running. Start the Ollama app and reload.
+- *Slow answers on a laptop*: plug in the charger. On battery the graphics card slows down several times.
+- *Graphics card errors*: set `BNM_NUM_GPU=0` to use the processor only.
 
 ## Cloud version
 
-The **Model** list in the sidebar switches between the model on your computer and a cloud model. The search, prompts and agent loop stay the same.
+**Run on** in the sidebar switches between this computer and the cloud. The search, prompts and agent loop stay the same. On the live version only Cloud works, because its server has no Ollama.
 
 | | On your computer | Live version |
 |---|---|---|
