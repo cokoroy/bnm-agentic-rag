@@ -1,0 +1,116 @@
+# Test set for the BNM compliance assistant.
+#
+# evidence: one entry per fact the answer needs. Each entry lists the paragraphs that
+#           hold it ("doc:paragraph" or "doc:pNN" for an appendix page). Any one will do.
+# facts:    one regular expression per fact that must appear in the answer.
+# An empty evidence list means the documents do not hold the answer, so the
+# assistant should say it could not find it.
+
+# --- Direct: worded like the policy ---
+- {id: D01, type: direct, question: "Within how many working days must an FSP resolve a simple complaint?", evidence: [["complaints:11.5", "complaints:p15"]], facts: ['\b(5|five)\b.{0,12}working days']}
+- {id: D02, type: direct, question: "What is the turnaround time for resolving complex complaint cases?", evidence: [["complaints:11.6", "complaints:p15"]], facts: ['\b(20|twenty)\b.{0,12}working days']}
+- {id: D03, type: direct, question: "What is the maximum tolerable downtime per incident for critical systems?", evidence: [["rmit:10.32"]], facts: ['120 minutes|2 hours|two hours']}
+- {id: D04, type: direct, question: "How long must network device logs be retained?", evidence: [["rmit:10.42"]], facts: ['\b(3|three)\b.{0,6}years']}
+- {id: D05, type: direct, question: "How often must a financial institution conduct a Red Team simulation attack?", evidence: [["rmit:11.6"]], facts: ['(3|three)\W{0,3}years']}
+- {id: D06, type: direct, question: "How often must a cyber drill exercise be conducted to test the CIRP?", evidence: [["rmit:11.16"]], facts: ['annual|every year|once a year|yearly']}
+- {id: D07, type: direct, question: "When must the outsourcing plan be submitted to the Bank?", evidence: [["outsourcing:13.1"]], facts: ['\b(3|three)\b.{0,4}months']}
+- {id: D08, type: direct, question: "How often must e-KYC solution requirements be reviewed or revalidated?", evidence: [["ekyc:8.24"]], facts: ['(3|three)\W.{0,6}years']}
+- {id: D09, type: direct, question: "What is the minimum monthly sample size for e-KYC false acceptance rate audits?", evidence: [["ekyc:p18"]], facts: ['400|95 ?%']}
+- {id: D10, type: direct, question: "What does RMiT paragraph 10.10 require?", evidence: [["rmit:10.10"]], facts: ['source code']}
+- {id: D11, type: direct, question: "When does the Complaints Handling policy document come into effect?", evidence: [["complaints:4.1"]], facts: ['1 April 2026']}
+
+# --- Everyday: the way a person would ask, with different words from the policy ---
+- {id: E01, type: everyday, question: "A customer just complained. How fast do we have to tell them in writing that we got it?", evidence: [["complaints:11.3", "complaints:p15"]], facts: ['next working day|(1|one) working day']}
+- {id: E02, type: everyday, question: "How many hours a year can our banking app be down without warning?", evidence: [["rmit:10.32"]], facts: ['\b(4|four)\b.{0,4}hours']}
+- {id: E03, type: everyday, question: "Do we need BNM's permission before we hand an important job to an outside company?", evidence: [["outsourcing:12.1"]], facts: ['approval']}
+- {id: E04, type: everyday, question: "Can programmers test new code on the live system?", evidence: [["rmit:10.7"]], facts: ['segregat|separat']}
+- {id: E05, type: everyday, question: "How often should we update a customer while their complicated complaint is still open?", evidence: [["complaints:11.12", "complaints:p15"]], facts: ['\b(10|ten)\b.{0,12}working days']}
+- {id: E06, type: everyday, question: "Is a password alone enough for staff logging in to our most important systems?", evidence: [["rmit:10.55"]], facts: ['multi.?factor|MFA|two or more']}
+- {id: E07, type: everyday, question: "If our online ID check lets through too many fakes, when do we have to tell the regulator?", evidence: [["ekyc:p19"]], facts: ['5 ?%']}
+- {id: E08, type: everyday, question: "What should the default transfer limit be for a brand new online customer?", evidence: [["rmit:p47"]], facts: ['1,?000|conservatively low']}
+- {id: E09, type: everyday, question: "We are waiting for a police report to settle a complaint. Do we get extra time?", evidence: [["complaints:11.8", "complaints:p15"]], facts: ['\b(10|ten)\b.{0,16}working days']}
+
+# --- Several: needs more than one paragraph, often from two documents ---
+- {id: S01, type: several, question: "Compare the time limits for resolving simple and complex complaints.", evidence: [["complaints:11.5", "complaints:p15"], ["complaints:11.6", "complaints:p15"]], facts: ['\b(5|five)\b.{0,12}working days', '\b(20|twenty)\b.{0,12}working days']}
+- {id: S02, type: several, question: "How long must network device logs be kept, and how often must a cyber drill be held?", evidence: [["rmit:10.42"], ["rmit:11.16"]], facts: ['\b(3|three)\b.{0,6}years', 'annual|every year|once a year|yearly']}
+- {id: S03, type: several, question: "Compare what a bank must do before starting a material outsourcing arrangement with what it must do before starting e-KYC for the first time.", evidence: [["outsourcing:12.1"], ["ekyc:10.1", "ekyc:10.2"]], facts: ['approval', '14 working days|submi|Appendix 5']}
+- {id: S04, type: several, question: "How do the e-KYC rules differ between a licensed bank and a remittance provider when it comes to getting BNM's go-ahead?", evidence: [["ekyc:10.1", "ekyc:10.2"], ["ekyc:11.1"]], facts: ['14 working days|submi', 'written approval|approval']}
+- {id: S05, type: several, question: "How often must e-KYC requirements be revalidated, and how often must the production data centre resilience assessment be done?", evidence: [["ekyc:8.24"], ["rmit:14.1"]], facts: ['(3|three)\W.{0,6}years']}
+- {id: S06, type: several, question: "What are the deadlines for submitting the annual outsourcing plan and the RMiT gap analysis to BNM?", evidence: [["outsourcing:13.1"], ["rmit:18.1"]], facts: ['\b(3|three)\b.{0,4}months', '90 days']}
+- {id: S07, type: several, question: "What are the unplanned downtime limit for critical systems and the time limit for resolving a simple complaint?", evidence: [["rmit:10.32"], ["complaints:11.5", "complaints:p15"]], facts: ['\b(4|four)\b.{0,4}hours|120 minutes', '\b(5|five)\b.{0,12}working days']}
+- {id: S08, type: several, question: "Compare how long user activity logs in critical systems are kept with how long customer information for selling insurance can stay on mobile devices.", evidence: [["rmit:10.57"], ["rmit:p50"]], facts: ['\b(3|three)\b.{0,6}years', '30 days']}
+
+# --- Follow-up: only makes sense with the previous turn ---
+- id: F01
+  type: follow-up
+  history: "User: Within how many working days must an FSP resolve a simple complaint?\nAssistant: Within 5 working days of receiving the complaint."
+  question: "And for complex ones?"
+  evidence: [["complaints:11.6", "complaints:p15"]]
+  facts: ['\b(20|twenty)\b.{0,12}working days']
+- id: F02
+  type: follow-up
+  history: "User: How often must a financial institution conduct a Red Team simulation attack?\nAssistant: At least once every three years."
+  question: "What about cyber drills?"
+  evidence: [["rmit:11.16"]]
+  facts: ['annual|every year|once a year|yearly']
+- id: F03
+  type: follow-up
+  history: "User: Does a bank need approval for a new material outsourcing arrangement?\nAssistant: Yes, it must obtain the Bank's written approval first."
+  question: "When is that not required?"
+  evidence: [["outsourcing:12.4"]]
+  facts: ['affiliate']
+
+# --- Unanswerable: related to banking or not, but the answer is not in the five documents ---
+- {id: U01, type: unanswerable, question: "What is the current overnight policy rate?", evidence: [], facts: []}
+- {id: U02, type: unanswerable, question: "How much is the fine in ringgit for breaching the RMiT policy?", evidence: [], facts: []}
+- {id: U03, type: unanswerable, question: "What is the minimum capital ratio for a digital bank?", evidence: [], facts: []}
+- {id: U04, type: unanswerable, question: "What is the maximum interest rate a bank can charge on credit cards?", evidence: [], facts: []}
+- {id: U05, type: unanswerable, question: "How many days of maternity leave must a bank give its staff?", evidence: [], facts: []}
+- {id: U06, type: unanswerable, question: "Who won the last football World Cup?", evidence: [], facts: []}
+
+# --- Second batch: held out for the first full run, then used for tuning ---
+- {id: H01, type: direct, question: "By what date must the e-KYC record for January to June be submitted?", evidence: [["ekyc:9.4"]], facts: ['4 August']}
+- {id: H02, type: direct, question: "How often must an FSP follow up with a third party for outstanding complaint information?", evidence: [["complaints:11.11", "complaints:p15"]], facts: ['\b(5|five)\b.{0,12}working days']}
+- {id: H03, type: direct, question: "How should a financial institution handle incompatible activities in data centre operations?", evidence: [["rmit:10.28"]], facts: ['segregat|separat']}
+- {id: H04, type: everyday, question: "Who at the bank should be in charge of managing technology risk?", evidence: [["rmit:9.4"]], facts: ['Chief Information Security Officer|CISO']}
+- {id: H05, type: everyday, question: "Our vendor may go bankrupt. Must we still be able to get at our records?", evidence: [["outsourcing:9.13"]], facts: ['access']}
+- {id: H06, type: everyday, question: "Which languages should the product information sheet come in for vulnerable customers?", evidence: [["ftfc:16.8"]], facts: ['Bahasa Malaysia', 'English']}
+- {id: H07, type: several, question: "What must be tested before retiring a critical system, and what training must complaints staff get?", evidence: [["rmit:10.13"], ["complaints:9.4"]], facts: ['contingency', 'complaints handling procedures|training']}
+- {id: H08, type: several, question: "Compare the final deadline for complaints under exceptional circumstances with the deadline for the July to December e-KYC record.", evidence: [["complaints:11.9", "complaints:p15"], ["ekyc:9.4"]], facts: ['\b60\b.{0,12}working days', '4 February']}
+- id: H09
+  type: follow-up
+  history: "User: By what date must the e-KYC record for January to June be submitted?\nAssistant: No later than 4 August of the same year."
+  question: "And the second half of the year?"
+  evidence: [["ekyc:9.4"]]
+  facts: ['4 February']
+- {id: H10, type: unanswerable, question: "What salary should a Chief Information Security Officer be paid?", evidence: [], facts: []}
+- {id: H11, type: unanswerable, question: "What is the deposit insurance limit per depositor in Malaysia?", evidence: [], facts: []}
+- {id: H12, type: unanswerable, question: "What is the best recipe for nasi lemak?", evidence: [], facts: []}
+
+# --- Held out: written before the second model was tried and never used to change the system ---
+- {id: N01, split: held-out, type: direct, question: "What must a network design blueprint show?", evidence: [["rmit:10.41"]], facts: ['connectivity|interfaces']}
+- {id: N02, split: held-out, type: everyday, question: "Can we just phone the customer with our final decision on a complaint?", evidence: [["complaints:12.2"]], facts: ['writing|written|letter']}
+- {id: N03, split: held-out, type: everyday, question: "Can we keep our main servers in a flood zone?", evidence: [["rmit:10.26"]], facts: ['disaster']}
+- {id: N04, split: held-out, type: everyday, question: "Is a handshake deal with an outside supplier enough?", evidence: [["outsourcing:9.6"]], facts: ['written|legally enforceable']}
+- {id: N05, split: held-out, type: everyday, question: "Where should we tell the public that we promise to treat them fairly?", evidence: [["ftfc:9.1"]], facts: ['website']}
+- {id: N06, split: held-out, type: several, question: "How often must the technology audit plan be reviewed, and how often must e-KYC performance records be broken down?", evidence: [["rmit:13.2"], ["ekyc:9.1"]], facts: ['annual|every year|yearly', 'month']}
+- {id: N07, split: held-out, type: several, question: "Who oversees technology audits, and who is responsible for the day-to-day management of outsourcing risk?", evidence: [["rmit:8.5"], ["outsourcing:8.6"]], facts: ['audit committee|BAC', 'senior management']}
+- {id: N08, split: held-out, type: several, question: "Compare what the board must do about e-KYC risks with what the board must do about complaints handling.", evidence: [["ekyc:8.3"], ["complaints:7.2"]], facts: ['policies and procedures', 'fair|framework']}
+- {id: N09, split: held-out, type: several, question: "Where must the Contact Us tab be on the website, and what form must a final complaint decision take?", evidence: [["complaints:10.3"], ["complaints:12.2"]], facts: ['top|homepage', 'writing|written']}
+- {id: N10, split: held-out, type: several, question: "What are the time limits for acknowledging a complaint and for notifying the Bank of the outsourcing plan?", evidence: [["complaints:11.3", "complaints:p15"], ["outsourcing:13.1"]], facts: ['next working day', '(3|three) months']}
+- id: N11
+  split: held-out
+  type: follow-up
+  history: "User: How often must the technology audit plan be reviewed?\nAssistant: Annually."
+  question: "And who has to make sure those audits are effective?"
+  evidence: [["rmit:8.5"]]
+  facts: ['audit committee|BAC']
+- id: N12
+  split: held-out
+  type: follow-up
+  history: "User: How long does a bank have to follow up with a third party on a complaint?\nAssistant: At least once in every 5 working days."
+  question: "Once they reply with everything, how long until we must decide?"
+  evidence: [["complaints:11.10", "complaints:p15"]]
+  facts: ['(10|ten).{0,12}working days']
+- {id: N13, split: held-out, type: unanswerable, question: "How many branches must a licensed bank operate?", evidence: [], facts: []}
+- {id: N14, split: held-out, type: unanswerable, question: "Which cloud provider does BNM recommend?", evidence: [], facts: []}

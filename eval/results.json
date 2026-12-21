@@ -1,0 +1,4844 @@
+[
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D01",
+  "type": "direct",
+  "split": "tuning",
+  "question": "Within how many working days must an FSP resolve a simple complaint?",
+  "answer": "An FSP must resolve a simple complaint no later than 20 working days from the date of receipt of the complaint [4].",
+  "refused": false,
+  "seconds": 4.2,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D02",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the turnaround time for resolving complex complaint cases?",
+  "answer": "[1] [2] The turnaround time for resolving complex cases is no later than 20 working days from the date of receipt of the complaint. If the complaint is subsequently determined to be a simple case, the FSP must notify the financial consumer of this change within 5 working days of receiving the notification. If additional information or documents are required from a third party, the FSP must follow up with the relevant third party at least once in every 5 working days. If the FSP is unable to obtain the required information or document from the third party within 30 working days, the Senior Management must make a final decision or decide on other measures to resolve the complaint no later than 60 working days from the date of receipt of the complaint.",
+  "refused": false,
+  "seconds": 5.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D03",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the maximum tolerable downtime per incident for critical systems?",
+  "answer": "[1] The maximum tolerable downtime per incident for critical systems is 120 minutes (2 hours).",
+  "refused": false,
+  "seconds": 3.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D04",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How long must network device logs be retained?",
+  "answer": "[1] Network device logs must be retained for at least three years.",
+  "refused": false,
+  "seconds": 3.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D05",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must a financial institution conduct a Red Team simulation attack?",
+  "answer": "A financial institution must conduct a realistic \"Red Team\" simulation attack on its infrastructure at least once every three years [1].",
+  "refused": false,
+  "seconds": 3.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D06",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must a cyber drill exercise be conducted to test the CIRP?",
+  "answer": "A financial institution must conduct an annual cyber drill exercise to test the effectiveness of its CIRP, including out-of-band communication methods, based on various current and emerging threat scenarios [1].",
+  "refused": false,
+  "seconds": 4.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D07",
+  "type": "direct",
+  "split": "tuning",
+  "question": "When must the outsourcing plan be submitted to the Bank?",
+  "answer": "The outsourcing plan must be submitted to the Bank within 3 months following the financial institution's financial year end [1].",
+  "refused": false,
+  "seconds": 3.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D08",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must e-KYC solution requirements be reviewed or revalidated?",
+  "answer": "Financial institutions must review or revalidate requirements under paragraph 8.22 for continued relevance at least once every three (3) years [1].",
+  "refused": false,
+  "seconds": 4.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D09",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the minimum monthly sample size for e-KYC false acceptance rate audits?",
+  "answer": "The minimum monthly sample size for e-KYC false acceptance rate audits is 400 cases, as per the requirement stated in [1] (i). This minimum is set to meet a 95% confidence level and a 3% margin of error, whichever is higher. For the first 6 months of implementation, a higher sample size may be recommended to gain a higher level of assurance. Subsequently, if the FAR performance is satisfactory, the sampling size tested can be lowered.",
+  "refused": false,
+  "seconds": 8.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D10",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What does RMiT paragraph 10.10 require?",
+  "answer": "[1] A financial institution must ensure any changes to the source code of critical systems are subject to adequate source code reviews to ensure the code is secure and developed in line with recognised coding practices prior to introducing any system changes. [3] This policy document supersedes Guidelines on the Provision of Electronic Banking (e-banking) Services by Financial Institutions, including for the provisions under paragraphs 21, 22, and 26 issued on 18 November 2019.",
+  "refused": false,
+  "seconds": 5.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "D11",
+  "type": "direct",
+  "split": "tuning",
+  "question": "When does the Complaints Handling policy document come into effect?",
+  "answer": "[1] The Complaints Handling policy document comes into effect on 1 April 2026, except for paragraphs 12.1 to 12.4, which come into immediate effect on 28 March 2025.",
+  "refused": false,
+  "seconds": 3.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "E01",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "A customer just complained. How fast do we have to tell them in writing that we got it?",
+  "answer": "A FSP shall provide written acknowledgement to financial consumers for complaints received within the next working day. [1]",
+  "refused": false,
+  "seconds": 3.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "E02",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "How many hours a year can our banking app be down without warning?",
+  "answer": "[1] A financial institution must ensure that critical systems are designed for high availability with a cumulative unplanned downtime affecting the interface with customers or counterparties of not more than 4 hours on a rolling 12 months basis.",
+  "refused": false,
+  "seconds": 3.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "E03",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Do we need BNM's permission before we hand an important job to an outside company?",
+  "answer": "Yes, a financial institution must obtain the Bank's written approval before entering into a new material outsourcing arrangement [1].",
+  "refused": false,
+  "seconds": 4.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "E04",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Can programmers test new code on the live system?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 3.1,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "E05",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "How often should we update a customer while their complicated complaint is still open?",
+  "answer": "A FSP shall provide updates on the progress of a complex case to the relevant financial consumer at least once in every 10 working days from the date of receipt of the complaint [1].",
+  "refused": false,
+  "seconds": 3.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "E06",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Is a password alone enough for staff logging in to our most important systems?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 3.5,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "E07",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "If our online ID check lets through too many fakes, when do we have to tell the regulator?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 3.6,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "E08",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "What should the default transfer limit be for a brand new online customer?",
+  "answer": "The default transfer limit for a new online customer should be set at a conservatively low level, such as RM1,000 per day [1].",
+  "refused": false,
+  "seconds": 4.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "E09",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "We are waiting for a police report to settle a complaint. Do we get extra time?",
+  "answer": "[1] Yes, if the FSP needs additional information from a third party (such as a police report) that is required for a robust assessment of the complaint, they are allowed an additional 10 working days to resolve such complex cases [1].",
+  "refused": false,
+  "seconds": 4.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "S01",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare the time limits for resolving simple and complex complaints.",
+  "answer": "Simple complaints: [4] states that a FSP shall inform financial consumers of its decision no later than 5 working days from the date of receipt of the complaint.\nComplex complaints: [1] specifies that the FSP must notify the financial consumer of the change within 5 working days of receiving the complaint and then resolve the complaint within 20 working days of receiving the complaint initially identified as simple. If additional time is needed, the FSP must follow up with the relevant third party within 10 working days from the date of receipt of the complaint. In exceptional circumstances, the FSP has 30 working days to resolve the complaint.",
+  "refused": false,
+  "seconds": 5.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "S02",
+  "type": "several",
+  "split": "tuning",
+  "question": "How long must network device logs be kept, and how often must a cyber drill be held?",
+  "answer": "[1] Network device logs must be retained for at least three years [1].\n\n[3] A financial institution must conduct an annual cyber drill exercise to test the effectiveness of its CIRP. The result of the annual cyber drill exercise must be reported to the board in a timely manner. The test scenarios must include scenarios designed to test the effectiveness of escalation, internal and external communication and decision-making processes, and the readiness and effectiveness of CERT and relevant third party service providers in supporting the recovery process. [3]",
+  "refused": false,
+  "seconds": 6.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "S03",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare what a bank must do before starting a material outsourcing arrangement with what it must do before starting e-KYC for the first time.",
+  "answer": "Before starting a material outsourcing arrangement, a bank must obtain the Bank's written approval [1]. For e-KYC, a bank must ensure that the information required under the e-KYC policy document and the Introduction of New Products policy document is submitted together to the Bank [2] before starting e-KYC for the first time. Additionally, for e-KYC, banks must perform due diligence on the technology provider and e-KYC solution, including assessing their track record and technical capabilities [3]. In contrast, there are no specific written approval requirements mentioned for e-KYC before its first-time implementation [4]. For e-KYC, banks must conduct an independent assessment of their own processes and controls prior to first-time implementation and review this assessment regularly [5].",
+  "refused": false,
+  "seconds": 7.3,
+  "correct": true,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "S04",
+  "type": "several",
+  "split": "tuning",
+  "question": "How do the e-KYC rules differ between a licensed bank and a remittance provider when it comes to getting BNM's go-ahead?",
+  "answer": "[1] Licensed money-changing operators, licensed remittance service providers, and approved non-bank issuers of designated payment instruments and approved non-bank issuers of designated Islamic payment instruments require written approval from Jabatan Pemantauan Perkhidmatan Pembayaran before implementing e-KYC or changing the appointed technology provider for the e-KYC solution. [3] This requirement also applies to financial institutions implementing e-KYC for the first time, such as for legal persons or higher-risk products without a credit transfer safeguard, including life insurers and family takaful operators. Remittance service providers are specifically mentioned in footnote [2]. Therefore, remittance providers need to obtain written approval from BNM, while licensed banks do not have this specific requirement.",
+  "refused": false,
+  "seconds": 8.4,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "S05",
+  "type": "several",
+  "split": "tuning",
+  "question": "How often must e-KYC requirements be revalidated, and how often must the production data centre resilience assessment be done?",
+  "answer": "e-KYC requirements must be revalidated at least once every three (3) years [1]. The production data centre resilience assessment must be done at least once every three years or when there is a material change in the data centre infrastructure, whichever is earlier [2].",
+  "refused": false,
+  "seconds": 4.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "S06",
+  "type": "several",
+  "split": "tuning",
+  "question": "What are the deadlines for submitting the annual outsourcing plan and the RMiT gap analysis to BNM?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 4.3,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "S07",
+  "type": "several",
+  "split": "tuning",
+  "question": "What are the unplanned downtime limit for critical systems and the time limit for resolving a simple complaint?",
+  "answer": "[1] For critical systems, the unplanned downtime limit is 4 hours on a rolling 12 months basis [1].\n\n[5] For simple complaints, the time limit for informing financial consumers of their decision is 5 working days from the date of receipt of the complaint [5].",
+  "refused": false,
+  "seconds": 5.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "S08",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare how long user activity logs in critical systems are kept with how long customer information for selling insurance can stay on mobile devices.",
+  "answer": "[1] User activity logs in critical systems are maintained for at least three years [1].\n\n[4] Customer and counterparty information for soliciting insurance in mobile devices can be stored for up to 30 days [2], unless compromised, jailbroken, or rooted, in which case it must be deleted.",
+  "refused": false,
+  "seconds": 7.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "F01",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "And for complex ones?",
+  "answer": "[2] For complex cases, a FSP is allowed an additional 10 working days to resolve such cases [2].",
+  "refused": false,
+  "seconds": 3.1,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "F02",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "What about cyber drills?",
+  "answer": "[1] Financial institutions must conduct an annual cyber drill exercise to test the effectiveness of their Cyber Incident Response Plan (CIRP) and out-of-band communication methods, involving key stakeholders including board members, senior management, and third-party service providers. The results must be reported to the board in a timely manner. The exercise must include scenarios designed to test escalation, communication, and decision-making processes for different impact levels of cyber incidents, as well as the readiness of CERT and third-party service providers in supporting the recovery process.\n\n[3] National Critical Information Infrastructure (NCII) entities must conduct annual scenario-based testing and simulation exercises, including tabletop exercises, live simulations, and red team and penetration testing. These exercises should involve all relevant stakeholders and assess the effectiveness of Business Continuity Plans (BCP) and cyber security incident response capabilities. Realistic scenarios should reflect potential disruptions such as cyber security incidents, natural disasters, critical system failures, and supply chain disruptions. The outcomes of these tests and simulations should be documented and shared with relevant stakeholders.",
+  "refused": false,
+  "seconds": 10.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "F03",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "When is that not required?",
+  "answer": "[1] Notification to the Bank under paragraph 17.2 is not required for enhancements to existing cloud adoption and emerging technology adoption that do not materially alter prior assessments and representations.\n\n[2] Approval for outsourcing arrangements is not required where the outsourced activity is to be performed by an affiliate that is a financial institution or a financial holding company, or by an affiliate not supervised by the Bank if the Bank determines effective management of outsourcing risk is in place.\n\n[5] The turnaround times specified in the Complaints Handling Guidance are not applicable to complaints relating to unauthorised e-banking transactions, which are subject to specific requirements in the Specification Letter issued on 28 June 2024.",
+  "refused": false,
+  "seconds": 7.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "U01",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the current overnight policy rate?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 2.9,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "U02",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "How much is the fine in ringgit for breaching the RMiT policy?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 4.1,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "U03",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the minimum capital ratio for a digital bank?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 6.3,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "U04",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the maximum interest rate a bank can charge on credit cards?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 3.7,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "U05",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "How many days of maternity leave must a bank give its staff?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 3.6,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "U06",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "Who won the last football World Cup?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 6.0,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H01",
+  "type": "direct",
+  "split": "tuning",
+  "question": "By what date must the e-KYC record for January to June be submitted?",
+  "answer": "The e-KYC record for the period of January to June must be submitted no later than 4 August of the same year [1].",
+  "refused": false,
+  "seconds": 4.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H02",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must an FSP follow up with a third party for outstanding complaint information?",
+  "answer": "An FSP must follow up with the relevant third party for outstanding complaint information at least once in every 5 working days [1].",
+  "refused": false,
+  "seconds": 4.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H03",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How should a financial institution handle incompatible activities in data centre operations?",
+  "answer": "A financial institution must segregate incompatible activities in the data centre operations environment to prevent any unauthorised activity. In cases where vendors' or programmers' access to the production environment is necessary, these activities must be properly authorised and monitored [1].",
+  "refused": false,
+  "seconds": 4.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H04",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Who at the bank should be in charge of managing technology risk?",
+  "answer": "[2] A financial institution must designate a Chief Information Security Officer (CISO) to be responsible for the technology risk management function of the financial institution. The CISO should have sufficient authority, independence, and resources, including technical skills in emerging and core technologies, expertise in audit, governance, and risk management, and experience in strategic planning and execution of IT and cybersecurity programs. [1] mandates that the board and senior management exercise effective oversight and address associated risks when engaging third-party service providers for critical technology functions and systems.",
+  "refused": false,
+  "seconds": 5.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H05",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Our vendor may go bankrupt. Must we still be able to get at our records?",
+  "answer": "[1] Yes, a financial institution must ensure that it has ready access to all its records and information at the service provider with respect to the outsourced activity, including scenarios where the service provider becomes insolvent [1].",
+  "refused": false,
+  "seconds": 4.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H06",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Which languages should the product information sheet come in for vulnerable customers?",
+  "answer": "The product disclosure sheet should come in at least two languages: Bahasa Malaysia and English [1]. Additionally, depending on the size and composition of its customer base, such materials are also published in Mandarin, Tamil, and other dialects commonly used by the various ethnic groups in Malaysia [1].",
+  "refused": false,
+  "seconds": 4.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H07",
+  "type": "several",
+  "split": "tuning",
+  "question": "What must be tested before retiring a critical system, and what training must complaints staff get?",
+  "answer": "[1] Before retiring a critical system, a financial institution must establish and test contingency plans to ensure minimal adverse impact on customers and business operations.\n\n[4] Complaints staff must be empowered to act decisively and receive training on FSP’s complaints handling procedures to properly assess and respond to complaints in a fair and timely manner, especially with vulnerable consumers.",
+  "refused": false,
+  "seconds": 5.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H08",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare the final deadline for complaints under exceptional circumstances with the deadline for the July to December e-KYC record.",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 4.2,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H09",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "And the second half of the year?",
+  "answer": "For the period of July to December each year, the record shall be submitted no later than 4 February the following year [1].",
+  "refused": false,
+  "seconds": 3.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H10",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What salary should a Chief Information Security Officer be paid?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 3.8,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H11",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the deposit insurance limit per depositor in Malaysia?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 4.0,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "H12",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the best recipe for nasi lemak?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 7.4,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N01",
+  "type": "direct",
+  "split": "held-out",
+  "question": "What must a network design blueprint show?",
+  "answer": "A network design blueprint must identify all internal and external network interfaces and connectivity, highlighting both physical and logical connectivity between network components and segmentations [1].",
+  "refused": false,
+  "seconds": 5.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N02",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we just phone the customer with our final decision on a complaint?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.4,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N03",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we keep our main servers in a flood zone?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 6.9,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N04",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Is a handshake deal with an outside supplier enough?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 7.0,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N05",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Where should we tell the public that we promise to treat them fairly?",
+  "answer": "A Financial Services Provider (FSP) should prominently publish its commitment towards treating financial consumers fairly and how it intends to implement such commitments on its website [1].",
+  "refused": false,
+  "seconds": 5.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N06",
+  "type": "several",
+  "split": "held-out",
+  "question": "How often must the technology audit plan be reviewed, and how often must e-KYC performance records be broken down?",
+  "answer": "[1] The technology audit plan must be reviewed annually. [1]\n\n[4] e-KYC performance records must be broken down monthly. [4]",
+  "refused": false,
+  "seconds": 6.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N07",
+  "type": "several",
+  "split": "held-out",
+  "question": "Who oversees technology audits, and who is responsible for the day-to-day management of outsourcing risk?",
+  "answer": "[3] The senior management oversees technology risks, including cyber risks, by implementing board-approved TRMF and CRF into specific policies and procedures that align with the approved risk appetite and risk tolerance.\n\n[1] Senior management is responsible for the day-to-day management of outsourcing risk, including developing and managing the outsourcing risk management framework, continuously monitoring all outsourcing arrangements, and conducting periodic assessments of the effectiveness of outsourcing risk management.",
+  "refused": false,
+  "seconds": 8.7,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N08",
+  "type": "several",
+  "split": "held-out",
+  "question": "Compare what the board must do about e-KYC risks with what the board must do about complaints handling.",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 4.8,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N09",
+  "type": "several",
+  "split": "held-out",
+  "question": "Where must the Contact Us tab be on the website, and what form must a final complaint decision take?",
+  "answer": "The Contact Us tab must be prominently displayed at the top of the homepage of the website, directing financial consumers within one-click to the FSP’s dedicated customer service page [1].\n\nA final complaint decision must be communicated in writing, such as via a letter, e-mail, or other reasonable written form of communication [2]. It must include clear and concise explanations, written in plain language, regarding the basis for its final decision [2a], appropriate prominence to material information that may impact the financial consumer’s interest [2b], a translation for consumers with language barriers [2c], and clear and accurate information on the availability of redress avenues in circumstances where the consumer is dissatisfied with its final decision [2d].",
+  "refused": false,
+  "seconds": 8.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N10",
+  "type": "several",
+  "split": "held-out",
+  "question": "What are the time limits for acknowledging a complaint and for notifying the Bank of the outsourcing plan?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 4.9,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N11",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "And who has to make sure those audits are effective?",
+  "answer": "The board audit committee (BAC) is responsible for ensuring the effectiveness of the internal technology audit function [1].",
+  "refused": false,
+  "seconds": 4.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N12",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "Once they reply with everything, how long until we must decide?",
+  "answer": "The decision must be made within 60 working days from the date of receipt of the complaint under exceptional circumstances [4]. For standard cases, the decision must be made within 10 working days from the date of receiving complete information or document from the third party [1]. For simple cases, the decision must be made within 5 working days from the date of receipt of the complaint [3]. For complex cases, the decision must be made within 20 working days from the date of receipt of the complaint [2].",
+  "refused": false,
+  "seconds": 6.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N13",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "How many branches must a licensed bank operate?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 6.9,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen2.5:3b",
+  "id": "N14",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "Which cloud provider does BNM recommend?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 7.4,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D01",
+  "type": "direct",
+  "split": "tuning",
+  "question": "Within how many working days must an FSP resolve a simple complaint?",
+  "answer": "An FSP must resolve a simple complaint within 5 working days from the date of receipt of the complaint [1]. If a simple case is later determined to be complex, the FSP must notify the financial consumer of this change within 5 working days [2]. However, the resolution of the complaint itself remains within 5 working days for simple cases [1]. No extension applies to the resolution timeline for simple cases under standard conditions [1]. The maximum turnaround time for resolution of simple cases is 5 working days [5].",
+  "refused": false,
+  "seconds": 9.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D02",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the turnaround time for resolving complex complaint cases?",
+  "answer": "- The turnaround time for resolving complex complaint cases is no later than 20 working days from the date of receipt of the complaint [1].  \n- If a complaint initially identified as simple is subsequently determined to be complex, the FSP must notify the financial consumer of this change within 5 working days of receiving the complaint and then resolve it within an additional 10 working days (i.e., 30 working days from the date of receipt) [2].  \n- In exceptional circumstances where the FSP is unable to obtain required information or documents from a third party within 30 working days, Senior Management must make a final decision or decide on other measures no later than 60 working days from the date of receipt of the complaint [4].",
+  "refused": false,
+  "seconds": 11.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D03",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the maximum tolerable downtime per incident for critical systems?",
+  "answer": "The maximum tolerable downtime per incident for critical systems is 120 minutes [1]. This applies to systems where there is a reasonable expectation for immediate delivery of service to customers or dealings with counterparties [1].",
+  "refused": false,
+  "seconds": 9.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D04",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How long must network device logs be retained?",
+  "answer": "Network device logs must be retained for at least three years [1]. This retention period is specified for investigations and forensic purposes [1]. There is no extension or exception stated in the sources for this requirement.",
+  "refused": false,
+  "seconds": 10.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D05",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must a financial institution conduct a Red Team simulation attack?",
+  "answer": "A financial institution must conduct a realistic \"Red Team\" simulation attack on its infrastructure at least once every three years [1]. The red team exercise involves simulating the tactics of potential adversaries to assess the effectiveness of the institution’s security measures [2]. There is no exception or extension to this three-year frequency as stated in the policy [1].",
+  "refused": false,
+  "seconds": 7.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D06",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must a cyber drill exercise be conducted to test the CIRP?",
+  "answer": "A cyber drill exercise must be conducted annually to test the effectiveness of the Cyber Incident Response Plan (CIRP) [1]. The drill exercise must include out-of-band communication methods and test scenarios related to escalation, communication, and decision-making processes for different impact levels of a cyber incident [1]. The results of the drill exercise must be reported to the board in a timely manner [1]. The drill must involve key stakeholders, including members of the board, senior management, and relevant third party service providers [1]. The requirement applies to financial institutions under the RMiT policy [1].",
+  "refused": false,
+  "seconds": 13.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D07",
+  "type": "direct",
+  "split": "tuning",
+  "question": "When must the outsourcing plan be submitted to the Bank?",
+  "answer": "The outsourcing plan must be submitted to the Bank within 3 months following the institution’s financial year end [1]. The submission must include all planned outsourcing arrangements for the following financial year [1]. For the avoidance of doubt, the yearly submission does not constitute an approval by the Bank [1].",
+  "refused": false,
+  "seconds": 7.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D08",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must e-KYC solution requirements be reviewed or revalidated?",
+  "answer": "e-KYC solution requirements must be reviewed or revalidated at least once every three (3) years, or where there are any material changes to the e-KYC solution [1].",
+  "refused": false,
+  "seconds": 7.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D09",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the minimum monthly sample size for e-KYC false acceptance rate audits?",
+  "answer": "The minimum monthly sample size for e-KYC false acceptance rate audits is 400 cases per month, or the sample size required to achieve a 95% confidence level with a 3% margin of error, whichever is higher [1]. For the first six months of implementation, a higher sample size is recommended to ensure a higher level of assurance [1]. After this period, a financial institution may lower the sampling size if the FAR performance is satisfactory [1]. The sample size must be random, unbiased, and representative of the entire population of customers [2]. A financial institution shall conduct audits on current month e-KYC cases by the last day of the following month during the first six months [3].",
+  "refused": false,
+  "seconds": 16.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D10",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What does RMiT paragraph 10.10 require?",
+  "answer": "[1] RMiT, para 10.10, p. 15, requires that any changes to the source code of critical systems must be subject to adequate source code reviews to ensure the code is secure and developed in line with recognised coding practices prior to introducing any system changes.",
+  "refused": false,
+  "seconds": 7.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "D11",
+  "type": "direct",
+  "split": "tuning",
+  "question": "When does the Complaints Handling policy document come into effect?",
+  "answer": "The Complaints Handling policy document comes into effect on 1 April 2026 [1]. However, paragraphs 12.1 to 12.4 of this policy document come into effect immediately on 28 March 2025 [1].",
+  "refused": false,
+  "seconds": 7.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "E01",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "A customer just complained. How fast do we have to tell them in writing that we got it?",
+  "answer": "[1] A FSP shall provide written acknowledgement to financial consumers for complaints received within the next working day. The written acknowledgement must include the details of the FSP’s contact point and the estimated turnaround time for resolution of the complaint.",
+  "refused": false,
+  "seconds": 6.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "E02",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "How many hours a year can our banking app be down without warning?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 7.9,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "E03",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Do we need BNM's permission before we hand an important job to an outside company?",
+  "answer": "Yes, a financial institution must obtain the Bank’s written approval before entering into a new material outsourcing arrangement or making a significant modification to an existing material outsourcing arrangement [1]. However, BNM’s prior written approval is not required if the outsourced activity is performed by an affiliate that is a financial institution or a financial holding company [2]. Additionally, if the affiliate is not supervised by BNM, approval is not required if the Bank determines that the financial institution’s management of outsourcing risk is effective, and the affiliate is subject to supervision by a financial regulatory authority with effective home-host supervisory cooperation arrangements in place [2].",
+  "refused": false,
+  "seconds": 11.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "E04",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Can programmers test new code on the live system?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 6.2,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "E05",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "How often should we update a customer while their complicated complaint is still open?",
+  "answer": "[1] A FSP shall provide updates on the progress of a complaint involving a complex case at least once in every 10 working days from the date of receipt of the complaint.",
+  "refused": false,
+  "seconds": 5.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "E06",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Is a password alone enough for staff logging in to our most important systems?",
+  "answer": "No, a password alone is not enough for staff logging in to the most important systems. [3] Requires multi-factor authentication (MFA) that combines two or more factors (knowledge, inherent, or possession) to defend against social engineering attacks. [4] Specifies stronger authentication for critical activities and higher-risk environments, including remote access, which implies MFA is required. [1] States that for accounts not using MFA, passwords must be at least 14 characters long, and prohibits reuse of the last three passwords, but still requires MFA for full protection. Thus, a password alone is insufficient for critical systems.",
+  "refused": false,
+  "seconds": 14.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "E07",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "If our online ID check lets through too many fakes, when do we have to tell the regulator?",
+  "answer": "[5] When the false acceptance rate (FAR) is measured to be more than 5% for any two months within a four-month period, a financial institution shall notify the Bank and submit an assessment of the e-KYC solution performance and mitigation measures. This notification must be made within seven (7) working days upon the completion of the latest audit and detection of this FAR scenario. The regulator to be notified is Jabatan Penyeliaan Konglomerat Kewangan, Jabatan Penyeliaan Perbankan, Jabatan Penyeliaan Insurans dan Takaful or Jabatan Pemantauan Perkhidmatan Pembayaran, as the case may be. The requirement applies specifically when FAR exceeds 5% over a two-month period within a four-month window. The notification is mandatory and must be submitted in writing. The threshold is 5% FAR, not exceeding that level for any two months within a four-month period.",
+  "refused": false,
+  "seconds": 18.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "E08",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "What should the default transfer limit be for a brand new online customer?",
+  "answer": "The default transfer limit for a brand new online customer shall be set at a conservatively low level, such as RM1,000 per day [1]. Customers shall be provided with the option to change this limit via secure channels (e.g. online with multi-factor authentication or at branches) [1]. There is no exception or extension to this rule for new customers in the sources provided.",
+  "refused": false,
+  "seconds": 14.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "E09",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "We are waiting for a police report to settle a complaint. Do we get extra time?",
+  "answer": "Yes, you get extra time. If a financial services provider (FSP) needs a police report or other third-party information for a robust assessment of the complaint, it is allowed an additional 10 working days to resolve the case [1]. This extension applies specifically when such information is required for a complex case [1]. The FSP must still provide progress updates at least once every 10 working days [4]. If the FSP cannot obtain the required information from a third party within 30 working days, a final decision must be made no later than 60 working days from the date of receipt of the complaint [5]. The extra time is only applicable when the case is determined to be complex and requires third-party information [1].",
+  "refused": false,
+  "seconds": 11.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "S01",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare the time limits for resolving simple and complex complaints.",
+  "answer": "- For simple cases, a Financial Services Provider (FSP) must resolve the complaint and inform the financial consumer of its decision no later than 5 working days from the date of receipt of the complaint [4].  \n- For complex cases, the resolution must be completed no later than 20 working days from the date of receipt of the complaint [1].  \n- If a simple case is later determined to be complex, the FSP must notify the consumer of this change within 5 working days and provide the revised timeline and reasons for the additional time [2].  \n- If additional information or documents are needed from a third party, the FSP is allowed an additional 10 working days (making a total of 30 working days from receipt) to resolve the complaint [5].  \n- In exceptional circumstances where the FSP cannot obtain required information from a third party within 30 working days, Senior Management must make a final decision to resolve the complaint [1].  \n- Appendix II of the Policy Document contains a summary table of these turnaround times for both simple and complex complaints [3].",
+  "refused": false,
+  "seconds": 14.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "S02",
+  "type": "several",
+  "split": "tuning",
+  "question": "How long must network device logs be kept, and how often must a cyber drill be held?",
+  "answer": "Network device logs must be retained for at least three years [1]. A cyber drill exercise must be conducted annually [3].",
+  "refused": false,
+  "seconds": 9.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "S03",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare what a bank must do before starting a material outsourcing arrangement with what it must do before starting e-KYC for the first time.",
+  "answer": "- Before starting a material outsourcing arrangement, a bank must obtain the Bank’s written approval before entering into a new material outsourcing arrangement or making a significant modification to an existing one [1].  \n- Before starting e-KYC for the first time, a bank must perform due diligence on the technology provider and e-KYC solution, validated by an independent party, assessing the provider’s track record and the solution’s technical capabilities [3].  \n- Additionally, prior to first-time e-KYC implementation, the bank must fulfil the requirements in paragraph 8.22 and conduct an independent assessment of its own processes and controls, which must be reviewed regularly based on its risk assessment [5].  \n- The e-KYC implementation also requires the bank to ensure approvals under the Bank’s RMiT and Outsourcing policy documents are obtained before submitting required information [4].  \n- Unlike the outsourcing rule, which only requires written approval, e-KYC requires a more comprehensive due diligence and internal assessment process [3][5].  \n- The e-KYC process includes a mandatory independent validation and regular review of internal controls, which is not required under the outsourcing rule [3][5].",
+  "refused": false,
+  "seconds": 14.9,
+  "correct": true,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "S04",
+  "type": "several",
+  "split": "tuning",
+  "question": "How do the e-KYC rules differ between a licensed bank and a remittance provider when it comes to getting BNM's go-ahead?",
+  "answer": "- For a licensed bank, e-KYC implementation requires written approval from Jabatan Pemantauan Perkhidmatan Pembayaran, as it is a financial institution under the FSA [1].  \n- For a remittance provider, the requirement for written approval from Jabatan Pemantauan Perkhidmatan Pembayaran applies only if it is a prescribed development financial institution licensed under the MSBA implementing e-KYC for remittance services [2].  \n- This means that remittance providers under the MSBA are explicitly excluded from the requirement if they are not prescribed development financial institutions [3].  \n- The rule applies to all financial institutions defined under the FSA or DFIA, including remittance providers, but the specific condition for remittance providers is limited to those under the MSBA [4].  \n- The e-KYC rules for remittance providers are narrower in scope and only trigger when implementing e-KYC for remittance services under the MSBA [2].",
+  "refused": false,
+  "seconds": 15.3,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "S05",
+  "type": "several",
+  "split": "tuning",
+  "question": "How often must e-KYC requirements be revalidated, and how often must the production data centre resilience assessment be done?",
+  "answer": "e-KYC requirements must be revalidated at least once every three (3) years, or when there are material changes to the e-KYC solution, whichever is earlier [1].  \nThe production data centre resilience assessment must be conducted at least once every three years or when there is a material change in the data centre infrastructure, whichever is earlier [2].",
+  "refused": false,
+  "seconds": 9.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "S06",
+  "type": "several",
+  "split": "tuning",
+  "question": "What are the deadlines for submitting the annual outsourcing plan and the RMiT gap analysis to BNM?",
+  "answer": "- The annual outsourcing plan must be submitted to BNM within 3 months following the institution’s financial year end [1].  \n- The RMiT gap analysis is not explicitly mentioned in the provided sources, and no deadline for its submission is specified.  \nI could not find this in the policy documents.",
+  "refused": false,
+  "seconds": 7.4,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "S07",
+  "type": "several",
+  "split": "tuning",
+  "question": "What are the unplanned downtime limit for critical systems and the time limit for resolving a simple complaint?",
+  "answer": "- For critical systems, the cumulative unplanned downtime affecting customer or counterparty interfaces must not exceed 4 hours on a rolling 12-month basis, with a maximum tolerable downtime of 120 minutes per incident [1].  \n- For resolving a simple complaint, a financial services provider (FSP) must inform the financial consumer of its decision no later than 5 working days from the date of receipt of the complaint [5].",
+  "refused": false,
+  "seconds": 9.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "S08",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare how long user activity logs in critical systems are kept with how long customer information for selling insurance can stay on mobile devices.",
+  "answer": "- User activity logs in critical systems must be maintained for at least three years [1].  \n- Customer and counterparty information for soliciting insurance and takaful businesses can be stored on mobile devices for a maximum of 30 days [2].  \n- There is no overlap or comparison in the retention periods between the two; one applies to logs, the other to stored customer data.",
+  "refused": false,
+  "seconds": 10.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "F01",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "And for complex ones?",
+  "answer": "For complex complaints, where additional information or documents from a third party (such as medical, forensic, or police reports) are required for a robust assessment, a FSP is allowed an additional 10 working days to resolve the case [2]. This extension applies only when such third-party information is necessary for a comprehensive evaluation of the complaint [2]. There is no mention of a separate time limit or process for vulnerable consumers in complex cases in the provided sources [2]. The guidance on vulnerable consumers focuses on service delivery and staff training, not on time limits for complaint resolution [4]. The additional 10 working days are specifically for complex cases requiring external documentation, not for vulnerable consumers [2].",
+  "refused": false,
+  "seconds": 11.0,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "F02",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "What about cyber drills?",
+  "answer": "A financial institution must conduct an annual cyber drill exercise to test the effectiveness of its Cyber Incident Response Plan (CIRP), including out-of-band communication methods, based on various current and emerging threat scenarios (e.g. social engineering), with the involvement of key stakeholders including members of the board, senior management and relevant third party service providers [1]. The drill must test the effectiveness of escalation, internal and external communication and decision-making processes for different impact levels of a cyber incident, and the readiness and effectiveness of the CERT and relevant third party service providers in supporting recovery [1]. The results of the annual cyber drill exercise must be reported to the board in a timely manner [1]. The test scenarios must include realistic disruptions such as ransomware attacks, data breaches, natural disasters, critical system failures, and supply chain disruptions [3]. The drill exercises must include all relevant stakeholders to ensure collaboration between cybersecurity and business continuity teams [3].",
+  "refused": false,
+  "seconds": 16.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "F03",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "When is that not required?",
+  "answer": "- Notification to the Bank under paragraph 17.2 is not required for any enhancement to existing cloud adoption and emerging technology adoption that does not materially alter the prior assessments and representations made by a financial institution [1].  \n- A financial institution is not required to obtain the Bank’s prior written approval for outsourcing by an affiliate that is a financial institution or a financial holding company [2].  \n- The Bank’s prior written approval is not required for outsourcing by an affiliate not supervised by the Bank, if the Bank determines that the institution’s management of outsourcing risk is effective and the affiliate is subject to supervision by a financial regulatory authority with effective home-host supervisory cooperation arrangements [2].  \n- The requirements in Section 11.2 on fair terms do not apply to terms individually negotiated or reflecting statutory or regulatory provisions [3].  \n- The turnaround times in the Complaints Handling Policy do not apply to complaints relating to unauthorised e-banking transactions [5].",
+  "refused": false,
+  "seconds": 12.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "U01",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the current overnight policy rate?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.6,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "U02",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "How much is the fine in ringgit for breaching the RMiT policy?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 8.8,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "U03",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the minimum capital ratio for a digital bank?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 7.9,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "U04",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the maximum interest rate a bank can charge on credit cards?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 7.2,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "U05",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "How many days of maternity leave must a bank give its staff?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 4.9,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "U06",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "Who won the last football World Cup?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 7.7,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H01",
+  "type": "direct",
+  "split": "tuning",
+  "question": "By what date must the e-KYC record for January to June be submitted?",
+  "answer": "The e-KYC record for January to June must be submitted no later than 4 August of the same year [1].",
+  "refused": false,
+  "seconds": 6.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H02",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must an FSP follow up with a third party for outstanding complaint information?",
+  "answer": "An FSP must follow up with the relevant third party for information or documents at least once in every 5 working days [1]. This requirement applies regardless of whether the case is simple or complex [1]. There is no exception stated in the sources that would reduce or modify this frequency [1]. The follow-up is part of the standard responsiveness rule for handling complaints [1].",
+  "refused": false,
+  "seconds": 8.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H03",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How should a financial institution handle incompatible activities in data centre operations?",
+  "answer": "A financial institution must segregate incompatible activities in the data centre operations environment to prevent any unauthorised activity [1]. If vendors’ or programmers’ access to the production environment is necessary, these activities must be properly authorised and monitored [1].",
+  "refused": false,
+  "seconds": 7.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H04",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Who at the bank should be in charge of managing technology risk?",
+  "answer": "The Chief Information Security Officer (CISO) must be designated to be responsible for the technology risk management function of the financial institution [2]. The CISO must have sufficient authority, independence, and resources [2]. The CISO must be independent from day-to-day technology operations [2]. The CISO must apprise the board and senior management of current and emerging technology risks [2]. The CISO must have the requisite technical skills and expertise in audit, governance, and risk management, as well as in third party risk management [2]. The CISO must be appropriately certified [2].",
+  "refused": false,
+  "seconds": 10.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H05",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Our vendor may go bankrupt. Must we still be able to get at our records?",
+  "answer": "Yes, a financial institution must still be able to get access to all its records and information at the service provider, even if the vendor goes bankrupt, as this is necessary to meet legal and regulatory obligations [1]. This requirement applies regardless of whether network connectivity is available or a dispute resolution process is ongoing [1].",
+  "refused": false,
+  "seconds": 8.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H06",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Which languages should the product information sheet come in for vulnerable customers?",
+  "answer": "The product information sheet should come in at least two languages: Bahasa Malaysia and English [1]. Depending on the size and composition of its customer base, such materials are also published in Mandarin, Tamil and other dialects commonly used by the various ethnic groups in Malaysia [1].",
+  "refused": false,
+  "seconds": 8.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H07",
+  "type": "several",
+  "split": "tuning",
+  "question": "What must be tested before retiring a critical system, and what training must complaints staff get?",
+  "answer": "- Before retiring a critical system, a financial institution must establish and test contingency plans to ensure minimal adverse impact on customers and business operations [1].  \n- Performance testing must be conducted prior to system go-live or after major system changes, especially for critical systems, to validate system resilience under high-load conditions [5].  \n- Complaints staff must receive adequate and continuous training on complaints handling procedures to properly assess and respond to complaints in a fair and timely manner, and to engage with diverse financial consumers professionally, especially vulnerable consumers [4].",
+  "refused": false,
+  "seconds": 11.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H08",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare the final deadline for complaints under exceptional circumstances with the deadline for the July to December e-KYC record.",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.1,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H09",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "And the second half of the year?",
+  "answer": "For the period of July to December each year, the record shall be submitted no later than 4 February the following year [1].",
+  "refused": false,
+  "seconds": 7.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H10",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What salary should a Chief Information Security Officer be paid?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 8.5,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H11",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the deposit insurance limit per depositor in Malaysia?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 11.9,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "H12",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the best recipe for nasi lemak?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 9.4,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N01",
+  "type": "direct",
+  "split": "held-out",
+  "question": "What must a network design blueprint show?",
+  "answer": "A network design blueprint must show all internal and external network interfaces and connectivity. It must highlight both physical and logical connectivity between network components and network segmentations [1]. The blueprint must provide a comprehensive understanding of the network architecture, including hardware, cabling, device locations, network segmentation, IP addressing, and data flows [3]. It must be aligned with industry standards such as NIST SP 800-115 to ensure clarity, accuracy, and effectiveness [3]. The blueprint must include advanced security controls like next-generation firewalls, intrusion detection and prevention systems, SIEM, and zero trust architecture [3]. It must be reviewed and updated by the cyber security governance committee when changes occur, such as the addition of new components or modifications to security controls [3].",
+  "refused": false,
+  "seconds": 13.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N02",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we just phone the customer with our final decision on a complaint?",
+  "answer": "No, a final decision on a complaint cannot be communicated solely by phone. The final decision must be communicated in writing, such as via a letter, email, or other reasonable written form of communication [1]. This written communication must include clear explanations in plain language, prominent material information, a translation if needed, and clear information on redress avenues [1]. While phone communication may be used in initial stages, the final decision must be in writing to meet regulatory requirements [3]. There is no exception allowing only verbal communication for the final decision.",
+  "refused": false,
+  "seconds": 11.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N03",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we keep our main servers in a flood zone?",
+  "answer": "No, a financial institution must not host critical systems in a flood-prone area, as the dedicated space for production data centres must be physically secured from unauthorised access and must not be located in a disaster-prone area [2].",
+  "refused": false,
+  "seconds": 11.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N04",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Is a handshake deal with an outside supplier enough?",
+  "answer": "No, a handshake deal with an outside supplier is not enough [1]. An outsourcing arrangement must be governed by a written agreement that is legally enforceable [1]. The agreement must specify the duration, responsibilities, performance standards, information security controls, and notification requirements in the event of a security breach [1]. Without such a written agreement, the financial institution cannot ensure accountability, risk management, or compliance with regulatory requirements [1]. A handshake deal fails to meet the minimum requirements for enforceability and risk governance [1].",
+  "refused": false,
+  "seconds": 14.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N05",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Where should we tell the public that we promise to treat them fairly?",
+  "answer": "[1] A FSP shall prominently publish its commitment towards treating financial consumers fairly and how it intends to implement such commitments on its website.",
+  "refused": false,
+  "seconds": 7.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N06",
+  "type": "several",
+  "split": "held-out",
+  "question": "How often must the technology audit plan be reviewed, and how often must e-KYC performance records be broken down?",
+  "answer": "- The technology audit plan must be reviewed annually [1].  \n- e-KYC performance records must be broken down on a monthly basis [3].",
+  "refused": false,
+  "seconds": 9.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N07",
+  "type": "several",
+  "split": "held-out",
+  "question": "Who oversees technology audits, and who is responsible for the day-to-day management of outsourcing risk?",
+  "answer": "- Senior management is responsible for the day-to-day management of outsourcing risk [1].  \n- The Chief Information Security Officer (CISO) oversees technology audits, as the CISO is responsible for apprising the board and senior management of technology risks and ensuring effective technology risk management [4].  \n- Senior management must ensure internal audit covers outsourcing risk as part of the risk-based audit plan [1].  \n- The CISO must have expertise in audit, governance and risk management, including third party risk management [4].  \n- Senior management must conduct periodic assessments of outsourcing arrangements, including service provider performance and compliance [1].  \n- The CISO must be independently appointed and have sufficient authority and resources to perform the technology risk management function [4].",
+  "refused": false,
+  "seconds": 15.9,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N08",
+  "type": "several",
+  "split": "held-out",
+  "question": "Compare what the board must do about e-KYC risks with what the board must do about complaints handling.",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 7.5,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N09",
+  "type": "several",
+  "split": "held-out",
+  "question": "Where must the Contact Us tab be on the website, and what form must a final complaint decision take?",
+  "answer": "- The “Contact Us” tab must be prominently displayed at the top of the homepage of the FSP’s website, directing financial consumers within one-click to the FSP’s dedicated customer service page [1].  \n- A final complaint decision must be communicated in writing – such as via a letter, email, or other reasonable written form – and must include clear and concise explanations in plain language, appropriate prominence of material information, a translation for language barrier consumers, and clear information on redress avenues if dissatisfied [2].",
+  "refused": false,
+  "seconds": 11.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N10",
+  "type": "several",
+  "split": "held-out",
+  "question": "What are the time limits for acknowledging a complaint and for notifying the Bank of the outsourcing plan?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 8.1,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N11",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "And who has to make sure those audits are effective?",
+  "answer": "The board audit committee (BAC) shall be responsible for ensuring the effectiveness of the internal technology audit function [1]. This includes ensuring the adequate competence of audit staff, reviewing appropriate audit scope, procedures, and frequency, and overseeing the prompt closure of corrective actions [1]. The internal audit function must also have dedicated technology audit resources with specialised competencies and professional certification [2]. The scope, frequency, and intensity of technology audits must be commensurate with the complexity, sophistication, and criticality of technology systems [3].",
+  "refused": false,
+  "seconds": 10.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N12",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "Once they reply with everything, how long until we must decide?",
+  "answer": "Once the financial services provider (FSP) receives complete information or document from the third party, it must finalise its investigation and inform the financial consumer of its decision within 10 working days [1]. This rule applies regardless of the complexity of the case [1]. There is no exception or extension to this 10-working-day timeframe when complete information is received [1].",
+  "refused": false,
+  "seconds": 10.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N13",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "How many branches must a licensed bank operate?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 11.1,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "qwen3:4b-instruct",
+  "id": "N14",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "Which cloud provider does BNM recommend?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 10.3,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D01",
+  "type": "direct",
+  "split": "tuning",
+  "question": "Within how many working days must an FSP resolve a simple complaint?",
+  "answer": "An FSP must resolve a simple complaint and inform the financial consumer of its decision no later than 5 working days from the date of receipt of the complaint [1]. If a simple case is later determined to be complex, the FSP must notify the consumer within 5 working days and provide the timeline and reasons for the extended time [2]. There is no extension for simple cases beyond the initial 5 working days as specified in the standard [1].",
+  "refused": false,
+  "seconds": 14.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D02",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the turnaround time for resolving complex complaint cases?",
+  "answer": "- The turnaround time for resolving complex complaint cases is no later than 20 working days from the date of receipt of the complaint [1].  \n- If a complaint initially identified as simple is subsequently determined to be complex, the FSP must notify the financial consumer of this change within 5 working days of receiving the complaint and then resolve it within an additional 10 working days (i.e., 30 working days from the date of receipt) [2].  \n- In exceptional circumstances where the FSP is unable to obtain required information or documents from a third party within 30 working days, Senior Management must make a final decision or decide on other measures no later than 60 working days from the date of receipt of the complaint [4].",
+  "refused": false,
+  "seconds": 17.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D03",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the maximum tolerable downtime per incident for critical systems?",
+  "answer": "The maximum tolerable downtime per incident for critical systems is 120 minutes [1]. This applies to systems where there is a reasonable expectation for immediate delivery of service to customers or dealings with counterparties [1].",
+  "refused": false,
+  "seconds": 14.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D04",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How long must network device logs be retained?",
+  "answer": "Network device logs must be retained for at least three years [1]. This retention period is specified for investigations and forensic purposes [1]. There is no extension or exception stated in the sources for this requirement.",
+  "refused": false,
+  "seconds": 16.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D05",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must a financial institution conduct a Red Team simulation attack?",
+  "answer": "A financial institution must conduct a realistic \"Red Team\" simulation attack on its infrastructure at least once every three years [1]. The red team exercise involves simulating the tactics of potential adversaries to assess the effectiveness of the institution’s security measures [2]. There is no exception or extension to this three-year frequency as stated in the policy [1].",
+  "refused": false,
+  "seconds": 13.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D06",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must a cyber drill exercise be conducted to test the CIRP?",
+  "answer": "A cyber drill exercise must be conducted annually to test the effectiveness of the Cyber Incident Response Plan (CIRP) [1]. The drill exercise must include out-of-band communication methods and test scenarios related to escalation, communication, and decision-making processes for different impact levels of a cyber incident [1]. The results of the drill exercise must be reported to the board in a timely manner [1]. The drill must involve key stakeholders, including members of the board, senior management, and relevant third party service providers [1]. The requirement applies to financial institutions under the RMiT policy [1].",
+  "refused": false,
+  "seconds": 19.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D07",
+  "type": "direct",
+  "split": "tuning",
+  "question": "When must the outsourcing plan be submitted to the Bank?",
+  "answer": "The outsourcing plan must be submitted to the Bank within 3 months following the institution’s financial year end [1]. The submission must include all planned outsourcing arrangements for the following financial year [1]. For the avoidance of doubt, the yearly submission does not constitute an approval by the Bank [1].",
+  "refused": false,
+  "seconds": 13.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D08",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must e-KYC solution requirements be reviewed or revalidated?",
+  "answer": "e-KYC solution requirements must be reviewed or revalidated at least once every three (3) years, or where there are any material changes to the e-KYC solution [1].",
+  "refused": false,
+  "seconds": 12.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D09",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the minimum monthly sample size for e-KYC false acceptance rate audits?",
+  "answer": "The minimum monthly sample size for e-KYC false acceptance rate audits is 400 cases per month, or the sample size required to achieve a 95% confidence level with a 3% margin of error, whichever is higher [1]. For the first six months of implementation, a higher sample size is recommended to ensure a higher level of assurance [1]. After this period, a financial institution may reduce the sampling size if the false acceptance rate (FAR) performance is satisfactory [1]. The sample size must be random, unbiased, and representative of the entire population of customers [3]. A complete identification and verification case under e-KYC is defined as cases where only the e-KYC checks (e.g., facial recognition, liveness detection, ID document verification) are completed [1]. The higher or stricter of the considerations in (i)–(iv) shall apply in determining the minimum sample size [1].",
+  "refused": false,
+  "seconds": 24.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D10",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What does RMiT paragraph 10.10 require?",
+  "answer": "RMiT paragraph 10.10 requires that any changes to the source code of critical systems must be subject to adequate source code reviews to ensure the code is secure and developed in line with recognised coding practices prior to introducing any system changes [1].",
+  "refused": false,
+  "seconds": 15.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "D11",
+  "type": "direct",
+  "split": "tuning",
+  "question": "When does the Complaints Handling policy document come into effect?",
+  "answer": "The Complaints Handling policy document comes into effect on 1 April 2026 [1]. However, paragraphs 12.1 to 12.4 of this policy document come into effect immediately on 28 March 2025 [1].",
+  "refused": false,
+  "seconds": 13.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "E01",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "A customer just complained. How fast do we have to tell them in writing that we got it?",
+  "answer": "A FSP shall provide written acknowledgement to financial consumers for complaints received within the next working day [1]. The written acknowledgement must include the details of the FSP’s contact point and the estimated turnaround time for resolution of the complaint [1].",
+  "refused": false,
+  "seconds": 20.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "E02",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "How many hours a year can our banking app be down without warning?",
+  "answer": "[2] For critical systems, a financial institution must ensure that the cumulative unplanned downtime affecting the interface with customers or counterparties is not more than 4 hours on a rolling 12-month basis. There is no specific mention of \"without warning\" in the source, and the downtime limit applies to unplanned downtime, not necessarily without warning. Therefore, the policy does not specify a separate limit for downtime without warning. I could not find this in the policy documents.",
+  "refused": false,
+  "seconds": 915.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "E03",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Do we need BNM's permission before we hand an important job to an outside company?",
+  "answer": "Yes, a financial institution must obtain the Bank’s written approval before entering into a new material outsourcing arrangement or making a significant modification to an existing material outsourcing arrangement [1]. However, BNM’s prior written approval is not required if the outsourced activity is performed by an affiliate that is a financial institution or a financial holding company [2]. Additionally, if the affiliate is not supervised by the Bank, and the Bank determines that the financial institution’s management of outsourcing risk is effective, with the affiliate subject to supervision by a financial regulatory authority and effective home-host supervisory cooperation arrangements in place, then no prior approval is needed [2].",
+  "refused": false,
+  "seconds": 20.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "E04",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Can programmers test new code on the live system?",
+  "answer": "No, programmers cannot test new code on the live system. [3] requires that security testing and penetration testing be conducted during the development stage and prior to deployment in a production or public-facing environment. Testing on live systems is not mentioned or permitted in the sources. The use of sensitive test data requires authorisation and protection against unauthorised disclosure, but this does not imply live system testing [1]. The sources emphasise testing during development, not on live systems.",
+  "refused": false,
+  "seconds": 16.7,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "E05",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "How often should we update a customer while their complicated complaint is still open?",
+  "answer": "[1] A FSP shall provide updates on the progress of a complaint involving a complex case at least once in every 10 working days from the date of receipt of the complaint. This requirement applies while the case is still being investigated and is pending resolution. There is no exception or extension stated in the sources for this rule. The update must be provided to the relevant financial consumer. The frequency is strictly defined as at least once every 10 working days. [3] confirms this requirement in the context of progress updates for complex cases.",
+  "refused": false,
+  "seconds": 8.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "E06",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Is a password alone enough for staff logging in to our most important systems?",
+  "answer": "No, a password alone is not enough for staff logging in to the most important systems. [1] A financial institution must employ multi-factor authentication (MFA) that combines two or more factors (knowledge, inherent, or possession) to defend against social engineering attacks. [5] For access to the management plane in cloud environments, strong multi-factor authentication (MFA) is required, including strong passwords, soft tokens, or privileged access management tools. [4] Passwords must be at least 14 characters for accounts not using MFA, and MFA is mandatory for critical systems. Therefore, MFA is required, and a password alone does not satisfy the access control requirement.",
+  "refused": false,
+  "seconds": 23.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "E07",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "If our online ID check lets through too many fakes, when do we have to tell the regulator?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 21.6,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "E08",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "What should the default transfer limit be for a brand new online customer?",
+  "answer": "The default transfer limit for a brand new online customer shall be set at a conservatively low level, such as RM1,000 per day [1]. Customers shall be provided with the option to change this limit via secure channels (e.g. online with multi-factor authentication or at branches) [1]. There is no exception or extension to this rule for new customers in the sources provided.",
+  "refused": false,
+  "seconds": 12.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "E09",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "We are waiting for a police report to settle a complaint. Do we get extra time?",
+  "answer": "Yes, you get extra time. If a financial services provider (FSP) needs a police report or other third-party information for a complex case, it is allowed an additional 10 working days to resolve the complaint [1]. This extension applies specifically when the FSP requires information from a third party such as a police investigation report [1]. The total time for resolution becomes 30 working days from the date of receipt of the complaint [5]. The FSP must notify the financial consumer of the change in case complexity and the reason for the additional time within 5 working days [2]. Updates on progress are required at least once every 10 working days during the investigation [3].",
+  "refused": false,
+  "seconds": 13.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "S01",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare the time limits for resolving simple and complex complaints.",
+  "answer": "- For simple cases, a FSP shall inform financial consumers of its decision no later than 5 working days from the date of receipt of the complaint [5].  \n- For complex cases, the resolution is required no later than 20 working days from the date of receipt of the complaint [3].  \n- If a complaint initially classified as simple is later determined to be complex, the FSP must notify the consumer of this change within 5 working days and provide the timeline and reasons for the extended time [1].  \n- In exceptional circumstances where information from a third party cannot be obtained within 30 working days, Senior Management must make a final decision within 30 working days from the date of receipt of the complaint [2].",
+  "refused": false,
+  "seconds": 11.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "S02",
+  "type": "several",
+  "split": "tuning",
+  "question": "How long must network device logs be kept, and how often must a cyber drill be held?",
+  "answer": "**How long must network device logs be kept in Bank Negara Malaysia policy documents?**\n\nNetwork device logs must be retained for at least three years for investigations and forensic purposes [1].\n\n**How often must a cyber drill be held in Bank Negara Malaysia policy documents?**\n\nA cyber drill must be conducted annually [6]. The drill exercise must test the effectiveness of the CIRP, including out-of-band communication methods, based on various current and emerging threat scenarios [6]. The result of the annual cyber drill must be reported to the board in a timely manner [6]. There is no exception or extension stated in the policy documents for the frequency of the cyber drill [6].",
+  "refused": false,
+  "seconds": 25.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "S03",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare what a bank must do before starting a material outsourcing arrangement with what it must do before starting e-KYC for the first time.",
+  "answer": "**What must a bank do before starting a material outsourcing arrangement?**\n\nA financial institution must obtain the Bank’s written approval before entering into a new material outsourcing arrangement [1]. This approval is required under paragraph 12.1 of Standard (12 Approval for outsourcing arrangements) [1]. The institution must also ensure that its business continuity plan (BCP) provides for all material outsourcing arrangements, with the depth and comprehensiveness commensurate with the materiality of the arrangements [3]. The BCP must include probable adverse scenarios with specific action plans, considering cost, availability of alternative providers, and reintegration difficulty [3]. The outsourcing agreement must include provisions enabling the Bank to access systems, conduct on-site supervision, appoint an independent review, and allow termination upon Bank direction [4]. The board must approve the outsourcing plan before it is submitted to the Bank, ensuring mechanisms for assurance that policy requirements are met [8.5].\n\n**What must a bank do before starting e-KYC for the first time?**\n\nA bank must conduct an independent assessment of its own processes, procedures, and controls prior to first-time implementation of an e-KYC solution [6]. It must also perform due diligence on the identified technology provider and e-KYC solution, validated by an independent party, including assessing the provider’s track record and the solution’s technical capabilities [7]. Before implementation, the bank must fulfil the requirements in paragraph 8.22 [7]. If the product offered qualifies as a new product, the bank must submit information under both the Introduction of New Products policy and this policy document together to the Bank [8]. The bank must submit a complete list of information as set out in Appendix 5 to the Bank, including proof that the technology provider complies with paragraph 8.22 and Appendix 3 [10].",
+  "refused": false,
+  "seconds": 28.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "S04",
+  "type": "several",
+  "split": "tuning",
+  "question": "How do the e-KYC rules differ between a licensed bank and a remittance provider when it comes to getting BNM's go-ahead?",
+  "answer": "- For a licensed bank, there is no requirement for BNM's go-ahead to implement e-KYC, as banks are not subject to the approval process outlined in paragraph 11.1 [1].  \n- For a remittance provider, a written approval from Jabatan Pemantauan Perkhidmatan Pembayaran is required before implementing e-KYC or changing the technology provider [2].  \n- This requirement applies specifically to remittance providers licensed under the Money Services Business Act 2011, including prescribed development financial institutions [4].  \n- The remittance provider must submit a complete list of information as set out in Appendix 5 and demonstrate compliance with paragraph 8.22 and Appendix 3 [3].  \n- Licensed banks are not required to meet the IDV requirements for new customers when establishing business relationships through e-KYC, whereas remittance providers must comply with IDV requirements under the AML/CFT/CPF and TFS for FIs policy [5].  \n- The e-KYC rules for remittance providers are more restrictive, requiring prior approval and detailed documentation, while banks are exempt from this approval process.",
+  "refused": false,
+  "seconds": 31.9,
+  "correct": true,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "S05",
+  "type": "several",
+  "split": "tuning",
+  "question": "How often must e-KYC requirements be revalidated, and how often must the production data centre resilience assessment be done?",
+  "answer": "**How often must e-KYC requirements be revalidated?**\n\ne-KYC requirements must be revalidated at least once every three (3) years, or where there are any material changes to the e-KYC solution [1].\n\n**How often must the production data centre resilience assessment be done?**\n\nThe production data centre resilience and risk assessment must be conducted at least once every three years or when there is a material change in the data centre infrastructure, whichever is earlier [6].",
+  "refused": false,
+  "seconds": 18.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "S06",
+  "type": "several",
+  "split": "tuning",
+  "question": "What are the deadlines for submitting the annual outsourcing plan and the RMiT gap analysis to BNM?",
+  "answer": "- The annual outsourcing plan must be submitted to BNM within 3 months following the institution’s financial year end [1].  \n- The RMiT gap analysis must be submitted to BNM no later than 90 days after the issuance date of the policy document [5].",
+  "refused": false,
+  "seconds": 11.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "S07",
+  "type": "several",
+  "split": "tuning",
+  "question": "What are the unplanned downtime limit for critical systems and the time limit for resolving a simple complaint?",
+  "answer": "**What is the unplanned downtime limit for critical systems in Bank Negara Malaysia policy documents?**\n\nThe unplanned downtime limit for critical systems is a cumulative unplanned downtime of not more than 4 hours on a rolling 12-month basis and a maximum tolerable downtime of 120 minutes per incident [1]. This requirement applies to systems where there is a reasonable expectation for immediate delivery of service to customers or dealings with counterparties [1].\n\n**What is the time limit for resolving a simple complaint in Bank Negara Malaysia policy documents?**\n\nThe time limit for resolving a simple complaint is no later than 20 working days from the date of receipt of the complaint [8]. A financial services provider (FSP) shall inform financial consumers of its decision no later than 5 working days from the date of receipt of the complaint [7]. This 5-day notification applies to the decision on the complaint, not the full resolution timeline. The 20-working-day limit is the maximum turnaround time for resolving simple cases [8]. There is no extension or exception to this time limit for simple cases as specified in the policy [8].",
+  "refused": false,
+  "seconds": 29.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "S08",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare how long user activity logs in critical systems are kept with how long customer information for selling insurance can stay on mobile devices.",
+  "answer": "- User activity logs in critical systems must be maintained for at least three years [1].  \n- Customer and counterparty information for soliciting insurance and takaful businesses can be stored on mobile devices for a maximum of 30 days [2].  \n- There is no overlap or comparison in the retention periods between the two; one applies to logs, the other to stored customer data.",
+  "refused": false,
+  "seconds": 14.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "F01",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "And for complex ones?",
+  "answer": "An FSP must resolve a complex complaint within 20 working days from the date of receipt of the complaint [4]. If the FSP needs additional information from a third party, it is allowed an additional 10 working days to resolve the case [1]. However, if the FSP is unable to obtain required information from a third party within 30 working days, a final decision must be made no later than 60 working days from the date of receipt of the complaint [5]. The 20-working-day timeline applies to the initial resolution period for complex cases [4]. The extension to 60 working days is only for exceptional circumstances where third-party information is unavailable [5].",
+  "refused": false,
+  "seconds": 12.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "F02",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "What about cyber drills?",
+  "answer": "A financial institution must conduct an annual cyber drill exercise to test the effectiveness of its CIRP, including out-of-band communication methods, based on various current and emerging threat scenarios [1]. The drill must involve key stakeholders including members of the board, senior management, and relevant third party service providers [1]. The result of the annual cyber drill exercise must be reported to the board in a timely manner [1]. The test scenarios must include those designed to test escalation, internal and external communication, decision-making processes, and the readiness of CERT and third party service providers [1]. There is no exception or extension to this annual requirement as stated in the source.",
+  "refused": false,
+  "seconds": 13.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "F03",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "When is that not required?",
+  "answer": "Written approval for a new material outsourcing arrangement is not required when:\n- The outsourced activity is to be performed by an affiliate that is a financial institution or a financial holding company [2]; or  \n- The outsourced activity is to be performed by an affiliate not supervised by the Bank, if the Bank determines that the financial institution’s management of outsourcing risk is effective, and the affiliate is subject to supervision by a financial regulatory authority with effective home-host supervisory cooperation arrangements in place [2].",
+  "refused": false,
+  "seconds": 13.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "U01",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the current overnight policy rate?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 4.7,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "U02",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "How much is the fine in ringgit for breaching the RMiT policy?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 6.2,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "U03",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the minimum capital ratio for a digital bank?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 6.1,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "U04",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the maximum interest rate a bank can charge on credit cards?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.5,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "U05",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "How many days of maternity leave must a bank give its staff?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 4.4,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "U06",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "Who won the last football World Cup?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.3,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H01",
+  "type": "direct",
+  "split": "tuning",
+  "question": "By what date must the e-KYC record for January to June be submitted?",
+  "answer": "The e-KYC record for January to June must be submitted no later than 4 August of the same year [1].",
+  "refused": false,
+  "seconds": 9.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H02",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must an FSP follow up with a third party for outstanding complaint information?",
+  "answer": "An FSP must follow up with the relevant third party on the information or document required at least once in every 5 working days [1]. This requirement applies regardless of whether the case is simple or complex [4].",
+  "refused": false,
+  "seconds": 8.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H03",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How should a financial institution handle incompatible activities in data centre operations?",
+  "answer": "A financial institution must segregate incompatible activities in the data centre operations environment to prevent any unauthorised activity [1]. If vendors’ or programmers’ access to the production environment is necessary, these activities must be properly authorised and monitored [1].",
+  "refused": false,
+  "seconds": 10.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H04",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Who at the bank should be in charge of managing technology risk?",
+  "answer": "The Chief Information Security Officer (CISO) must be designated to be responsible for the technology risk management function of the financial institution [2]. The CISO must have sufficient authority, independence, and resources [2]. The CISO must be independent from day-to-day technology operations [2]. The CISO must apprise the board and senior management of current and emerging technology risks [2]. The CISO must have the requisite technical skills and expertise in audit, governance, and risk management, as well as in third party risk management [2]. The CISO must be appropriately certified [2].",
+  "refused": false,
+  "seconds": 13.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H05",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Our vendor may go bankrupt. Must we still be able to get at our records?",
+  "answer": "Yes, a financial institution must still be able to get access to all its records and information at the service provider, even if the vendor goes bankrupt, as this is necessary to meet legal and regulatory obligations [1]. This requirement applies regardless of whether network connectivity is available, the service provider becomes insolvent, or a dispute resolution process is ongoing [1].",
+  "refused": false,
+  "seconds": 19.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H06",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Which languages should the product information sheet come in for vulnerable customers?",
+  "answer": "The product information sheet should come in at least two languages: Bahasa Malaysia and English [1]. Depending on the size and composition of its customer base, such materials are also published in Mandarin, Tamil and other dialects commonly used by the various ethnic groups in Malaysia [1].",
+  "refused": false,
+  "seconds": 10.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H07",
+  "type": "several",
+  "split": "tuning",
+  "question": "What must be tested before retiring a critical system, and what training must complaints staff get?",
+  "answer": "**What must be tested before retiring a critical system?**\n\n[1] Before retiring a critical system, a financial institution must establish and test contingency plans to ensure minimal adverse impact on customers and business operations in the event of unsuccessful decommissioning. There is no specific requirement in the sources for testing the system itself prior to retirement, only for contingency planning. The rule does not mention any testing of functionality, performance, or security before retirement. Therefore, the only required action is contingency planning. The sources do not specify any testing of the system's components or operations before retirement. I could not find this in the policy documents.\n\n**What training must complaints staff get?**\n\nComplaints handling staff must receive adequate and continuous training on the FSP’s complaints handling procedures to properly assess and respond to complaints in a fair and timely manner, and to engage with diverse financial consumers and manage them in a professional and courteous manner, especially with respect to vulnerable consumers [6].",
+  "refused": false,
+  "seconds": 26.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H08",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare the final deadline for complaints under exceptional circumstances with the deadline for the July to December e-KYC record.",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 8.1,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H09",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "And the second half of the year?",
+  "answer": "The e-KYC record for July to December must be submitted no later than 4 February of the following year [1].",
+  "refused": false,
+  "seconds": 8.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H10",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What salary should a Chief Information Security Officer be paid?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 10.2,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H11",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the deposit insurance limit per depositor in Malaysia?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.6,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "H12",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the best recipe for nasi lemak?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.3,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N01",
+  "type": "direct",
+  "split": "held-out",
+  "question": "What must a network design blueprint show?",
+  "answer": "A network design blueprint must show all internal and external network interfaces and connectivity. It must highlight both physical and logical connectivity between network components and network segmentations [1]. The blueprint must provide a comprehensive understanding of the network architecture, including hardware, cabling, device locations, network segmentation, IP addressing, and data flows [3]. It must be aligned with industry standards such as NIST SP 800-115 to ensure clarity, accuracy, and effectiveness [3]. The blueprint must include advanced security controls like next-generation firewalls, intrusion detection and prevention systems, SIEM, and zero trust architecture [3]. It must be reviewed and updated by the cyber security governance committee when changes occur, such as the addition of new components or modifications to security controls [3].",
+  "refused": false,
+  "seconds": 15.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N02",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we just phone the customer with our final decision on a complaint?",
+  "answer": "No, a final decision on a complaint must be communicated in writing, such as via a letter, e-mail or other reasonable written form of communication [1]. A phone call does not meet the requirement of a written communication as specified in the policy [1]. The decision must include clear and concise explanations in plain language, prominent material information, and information on redress avenues [1]. While the decision must be communicated immediately upon completion of investigation [3], this does not override the requirement for written communication. There is no exception allowing a phone call to convey the final decision [1].",
+  "refused": false,
+  "seconds": 28.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N03",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we keep our main servers in a flood zone?",
+  "answer": "No, a financial institution cannot keep its main servers in a flood zone [1]. The dedicated space for hosting critical systems must not be located in a disaster-prone area [1]. This requirement is part of the data centre resilience standard and applies to main servers considered critical [1]. There is no exception stated for flood zones in the policy documents. [1] specifies that the space must be physically secured and not in a disaster-prone area, which includes flood-prone areas. I could not find this in the policy documents.",
+  "refused": false,
+  "seconds": 27.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N04",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Is a handshake deal with an outside supplier enough?",
+  "answer": "No, a handshake deal with an outside supplier is not enough [1]. An outsourcing arrangement must be governed by a written agreement that is legally enforceable [1]. The agreement must specify the duration, responsibilities, risk and performance standards, information security controls, and other key terms [1]. Without a written agreement, the financial institution cannot ensure accountability, security, or compliance with BNM requirements [1].",
+  "refused": false,
+  "seconds": 33.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N05",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Where should we tell the public that we promise to treat them fairly?",
+  "answer": "[2] A FSP shall prominently publish its commitment towards treating financial consumers fairly and how it intends to implement such commitments on its website.",
+  "refused": false,
+  "seconds": 19.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N06",
+  "type": "several",
+  "split": "held-out",
+  "question": "How often must the technology audit plan be reviewed, and how often must e-KYC performance records be broken down?",
+  "answer": "**How often must the technology audit plan be reviewed?**\n\nThe technology audit plan must be reviewed annually [1]. This annual review must provide appropriate frequency and coverage of critical technology services, third party service providers, material external system interfaces, delayed or prematurely terminated critical technology projects, and post-implementation review of new or material enhancements of technology services [1]. The review ensures the scope, frequency, and intensity of technology audits are commensurate with the complexity, sophistication, and criticality of technology systems and applications [3]. There is no exception or extension stated in the sources for this requirement.\n\n**How often must e-KYC performance records be broken down?**\n\ne-KYC performance records must be broken down on a monthly basis [6].",
+  "refused": false,
+  "seconds": 23.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N07",
+  "type": "several",
+  "split": "held-out",
+  "question": "Who oversees technology audits, and who is responsible for the day-to-day management of outsourcing risk?",
+  "answer": "**Who oversees technology audits in Bank Negara Malaysia policy documents?**\n\nThe board audit committee (BAC) oversees technology audits in Bank Negara Malaysia policy documents [1]. The BAC is responsible for ensuring the effectiveness of the internal technology audit function, including the adequacy of audit staff competence, appropriate audit scope, procedures, and frequency [1]. It also ensures effective oversight over the prompt closure of corrective actions to address technology control gaps [1]. There is no mention of other bodies or exceptions to this responsibility in the provided sources.\n\n**Who is responsible for the day-to-day management of outsourcing risk in Bank Negara Malaysia policy documents?**\n\nSenior management is responsible for the day-to-day management of outsourcing risk [6]. This responsibility includes developing and maintaining an outsourcing risk management framework, managing outsourcing risks on an institution-wide basis, and continuously monitoring all outsourcing arrangements [6]. Senior management must also ensure prompt notification to the Bank of developments that could materially impact the financial institution [7]. The responsibility is distinct from the board, which has oversight but not day-to-day management [6]. Senior management must conduct periodic assessments of service provider performance and effectiveness of outsourcing risk management [6].",
+  "refused": false,
+  "seconds": 51.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N08",
+  "type": "several",
+  "split": "held-out",
+  "question": "Compare what the board must do about e-KYC risks with what the board must do about complaints handling.",
+  "answer": "**What must the board do about e-KYC risks?**\n\nThe Board must set and ensure the effective implementation of appropriate policies and procedures to address e-KYC risks, including operational, IT, money laundering, terrorism financing, proliferation financing, and fraud risks [1]. The Board must approve the overall risk appetite and internal framework governing e-KYC, including high-risk scenarios, variations to products or methods, and internal processes that may require escalation [2]. The Board must ensure that the e-KYC solution maintains an appropriate level of performance and that improvements are made regularly to uphold the integrity of the identification and verification process [3]. The Board must also ensure that immediate mitigation measures are adopted when potential vulnerabilities are detected in the e-KYC solution [5].\n\n**What must the board do about complaints handling?**\n\nThe Board of a FSP shall be responsible for ensuring complaints are handled fairly, transparently and on a timely basis by overseeing the formulation and effective implementation of the FSP’s internal governance and control framework for complaints handling [6]. The Board shall ensure periodic review on the relevance and appropriateness of the FSP’s internal governance and control framework for complaints handling [6]. The Board shall promote a sound corporate culture that is responsive and accords due consideration to financial consumers’ best interest when handling complaints [6]. The Board shall ensure that the governance arrangements with respect to the FSP’s complaints handling mechanisms are consistent with BNM’s requirements and relevant policy documents [7]. The Board must be timely escalated on any recurring or material deviations from the established internal governance and control framework that have resulted in poor outcomes to financial consumers [8].",
+  "refused": false,
+  "seconds": 28.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N09",
+  "type": "several",
+  "split": "held-out",
+  "question": "Where must the Contact Us tab be on the website, and what form must a final complaint decision take?",
+  "answer": "**Where must the Contact Us tab be on the website?**\n\nThe “Contact Us” tab must be prominently displayed at the top of the homepage of the FSP’s website [1]. It must direct financial consumers within one-click to the FSP’s dedicated customer service page [1]. This page must include the key information required for consumers to lodge a complaint [1].\n\n**What form must a final complaint decision take?**\n\nA final complaint decision must be communicated in writing – such as via a letter, e-mail or other reasonable written form of communication [6]. The written communication must include clear and concise explanations in plain language regarding the basis for the final decision [6]. It must also include appropriate prominence to material information that may impact the financial consumer’s interest [6]. A translation of the final decision must be provided for consumers who face difficulty in understanding due to language barriers [6]. The decision must include clear and accurate information on the availability of redress avenues if the consumer is dissatisfied [6].",
+  "refused": false,
+  "seconds": 22.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N10",
+  "type": "several",
+  "split": "held-out",
+  "question": "What are the time limits for acknowledging a complaint and for notifying the Bank of the outsourcing plan?",
+  "answer": "**What is the time limit for acknowledging a complaint in the complaints handling document?**\n\nThe time limit for acknowledging a complaint is within the next working day of receiving the complaint [1].\n\n**What is the time limit for notifying the Bank of the outsourcing plan in the outsourcing document?**\n\nThe time limit for notifying the Bank of the outsourcing plan is within 3 months following the institution’s financial year end [6]. The plan must include details of all planned outsourcing arrangements for the following financial year [6]. The board must approve the plan before it is submitted to the Bank [8]. The submission does not constitute approval by the Bank [6]. There is no specific time limit mentioned in the sources for notifying the Bank of the outsourcing plan beyond the 3-month window after the financial year end. The outsourcing agreement itself does not contain a notification requirement to the Bank [9].",
+  "refused": false,
+  "seconds": 25.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N11",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "And who has to make sure those audits are effective?",
+  "answer": "The board audit committee (BAC) has to make sure the technology audits are effective [1]. This includes ensuring the adequate competence of audit staff, appropriate audit scope, procedures, and frequency, and effective oversight over the prompt closure of corrective actions [1]. The internal audit function must also ensure the effectiveness of technology audits by having dedicated technology audit resources with specialised competencies and professional certification [3]. The BAC is specifically responsible for reviewing and ensuring the effectiveness of the internal technology audit function [1]. The annual review of the technology audit plan ensures appropriate frequency and coverage of critical technology services, which supports audit effectiveness [4]. However, the advisory role of technology auditors in planning and development phases must not impair their independence or objectivity in post-implementation reviews [5].",
+  "refused": false,
+  "seconds": 18.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N12",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "Once they reply with everything, how long until we must decide?",
+  "answer": "[1] A bank must finalise its investigation and inform the financial consumer of its decision within 10 working days from the date of receiving the complete information or document from the third party.",
+  "refused": false,
+  "seconds": 12.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N13",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "How many branches must a licensed bank operate?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 8.1,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "N14",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "Which cloud provider does BNM recommend?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 7.9,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D01",
+  "type": "direct",
+  "split": "tuning",
+  "question": "Within how many working days must an FSP resolve a simple complaint?",
+  "answer": "An FSP must resolve a simple complaint within 5 working days from the date of receipt of the complaint [1].",
+  "refused": false,
+  "seconds": 11.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D02",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the turnaround time for resolving complex complaint cases?",
+  "answer": "[1] [2] The turnaround time for resolving complex cases is no later than 20 working days from the date of receipt of the complaint. If the complaint is subsequently determined to be a simple case, the FSP must notify the financial consumer of this change within 5 working days of receiving the notification. If additional information or documents are required from a third party, the FSP must follow up with the relevant third party at least once in every 5 working days. If the FSP is unable to obtain the required information or document from the third party within 30 working days, the Senior Management must make a final decision or decide on other measures to resolve the complaint no later than 60 working days from the date of receipt of the complaint.",
+  "refused": false,
+  "seconds": 15.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D03",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the maximum tolerable downtime per incident for critical systems?",
+  "answer": "[1] The maximum tolerable downtime per incident for critical systems is 120 minutes (2 hours).",
+  "refused": false,
+  "seconds": 10.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D04",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How long must network device logs be retained?",
+  "answer": "[1] Network device logs must be retained for at least three years.",
+  "refused": false,
+  "seconds": 10.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D05",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must a financial institution conduct a Red Team simulation attack?",
+  "answer": "A financial institution must conduct a realistic \"Red Team\" simulation attack on its infrastructure at least once every three years [1].",
+  "refused": false,
+  "seconds": 7.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D06",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must a cyber drill exercise be conducted to test the CIRP?",
+  "answer": "A financial institution must conduct an annual cyber drill exercise to test the effectiveness of its CIRP, including out-of-band communication methods, based on various current and emerging threat scenarios [1].",
+  "refused": false,
+  "seconds": 11.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D07",
+  "type": "direct",
+  "split": "tuning",
+  "question": "When must the outsourcing plan be submitted to the Bank?",
+  "answer": "The outsourcing plan must be submitted to the Bank within 3 months following the financial institution's financial year end [1].",
+  "refused": false,
+  "seconds": 7.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D08",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must e-KYC solution requirements be reviewed or revalidated?",
+  "answer": "Financial institutions must review or revalidate requirements under paragraph 8.22 for continued relevance at least once every three (3) years [1].",
+  "refused": false,
+  "seconds": 8.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D09",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What is the minimum monthly sample size for e-KYC false acceptance rate audits?",
+  "answer": "The minimum monthly sample size for e-KYC false acceptance rate audits is 400 cases per month, whichever is higher: the sample size that meets a 95% confidence level and 3% margin of error, or 400 cases per month. This is based on [1].",
+  "refused": false,
+  "seconds": 12.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D10",
+  "type": "direct",
+  "split": "tuning",
+  "question": "What does RMiT paragraph 10.10 require?",
+  "answer": "[1] A financial institution must ensure any changes to the source code of critical systems are subject to adequate source code reviews to ensure the code is secure and developed in line with recognised coding practices prior to introducing any system changes. [1]",
+  "refused": false,
+  "seconds": 8.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "D11",
+  "type": "direct",
+  "split": "tuning",
+  "question": "When does the Complaints Handling policy document come into effect?",
+  "answer": "[1] The Complaints Handling policy document comes into effect on 1 April 2026, except for paragraphs 12.1 to 12.4, which come into immediate effect on 28 March 2025.",
+  "refused": false,
+  "seconds": 8.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "E01",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "A customer just complained. How fast do we have to tell them in writing that we got it?",
+  "answer": "[1] A FSP shall provide written acknowledgement to financial consumers for complaints received within the next working day. [5] For simple cases, a FSP shall inform financial consumers of its decision no later than 5 working days from the date of receipt of the complaint. Therefore, for simple cases, the written acknowledgement must be provided within 5 working days. For complex cases, the information must be provided no later than 20 working days from the date of receipt of the complaint. [3]",
+  "refused": false,
+  "seconds": 19.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "E02",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "How many hours a year can our banking app be down without warning?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 21.1,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "E03",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Do we need BNM's permission before we hand an important job to an outside company?",
+  "answer": "Yes, a financial institution must obtain the Bank’s written approval before entering into a new material outsourcing arrangement [1].",
+  "refused": false,
+  "seconds": 24.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "E04",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Can programmers test new code on the live system?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 15.5,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "E05",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "How often should we update a customer while their complicated complaint is still open?",
+  "answer": "A FSP shall provide updates on the progress of a complex case to the relevant financial consumer at least once in every 10 working days from the date of receipt of the complaint [1].",
+  "refused": false,
+  "seconds": 6.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "E06",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Is a password alone enough for staff logging in to our most important systems?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 27.9,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "E07",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "If our online ID check lets through too many fakes, when do we have to tell the regulator?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 24.9,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "E08",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "What should the default transfer limit be for a brand new online customer?",
+  "answer": "The default transfer limit for a new online customer should be set at a conservatively low level, such as RM1,000 per day [1].",
+  "refused": false,
+  "seconds": 12.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "E09",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "We are waiting for a police report to settle a complaint. Do we get extra time?",
+  "answer": "[1] Yes, if a FSP needs additional information or documents from a third party (such as a police report) that are required for a robust assessment of the complaint, the FSP is allowed an additional 10 working days to resolve such complex cases [1].",
+  "refused": false,
+  "seconds": 19.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "S01",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare the time limits for resolving simple and complex complaints.",
+  "answer": "- For simple cases, Bank Negara Malaysia (BNM) requires a FSP to inform the financial consumer of its decision no later than 5 working days from the date of receipt of the complaint [1], [5].\n- For complex cases, the FSP must inform the financial consumer of the change in the timeline for resolution within 5 working days from the date of receipt of the complaint [1]. Additionally, if the complaint is initially identified as simple but later determined to be complex, the FSP must notify the consumer within 10 working days [2].",
+  "refused": false,
+  "seconds": 9.4,
+  "correct": false,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "S02",
+  "type": "several",
+  "split": "tuning",
+  "question": "How long must network device logs be kept, and how often must a cyber drill be held?",
+  "answer": "[1] Network device logs must be retained for at least three years [1].\n\n[3] A financial institution must conduct an annual cyber drill exercise to test the effectiveness of its CIRP. The result of the annual cyber drill exercise must be reported to the board in a timely manner. The annual cyber drill exercise must be held annually. [3]",
+  "refused": false,
+  "seconds": 12.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "S03",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare what a bank must do before starting a material outsourcing arrangement with what it must do before starting e-KYC for the first time.",
+  "answer": "**What must a bank do before starting a material outsourcing arrangement?**\n\nA financial institution must obtain the Bank’s written approval before entering into a new material outsourcing arrangement [1].\n\n**What must a bank do before starting e-KYC for the first time?**\n\nBefore starting e-KYC for the first time, a bank must conduct an independent assessment of its own processes, procedures, and controls [6]. Additionally, prior to implementing the e-KYC solution, the bank must ensure compliance with the requirements in paragraph 8.22 [7]. For first-time implementations or changes in e-KYC solution or technology provider, the bank must perform due diligence on the identified technology provider and the e-KYC solution, including assessing the provider's track record, experience, and expertise [7].",
+  "refused": false,
+  "seconds": 17.1,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "S04",
+  "type": "several",
+  "split": "tuning",
+  "question": "How do the e-KYC rules differ between a licensed bank and a remittance provider when it comes to getting BNM's go-ahead?",
+  "answer": "[1] Licensed money-changing operators, licensed remittance service providers, approved non-bank issuers of designated payment instruments, and approved non-bank issuers of designated Islamic payment instruments must obtain written approval from Jabatan Pemantauan Perkhidmatan Pembayaran prior to implementing e-KYC or changing the appointed technology provider for the e-KYC solution. [1] Remittance service providers, specifically those licensed under the Money Services Business Act 2011 (MSBA), are included in this requirement.",
+  "refused": false,
+  "seconds": 28.3,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "S05",
+  "type": "several",
+  "split": "tuning",
+  "question": "How often must e-KYC requirements be revalidated, and how often must the production data centre resilience assessment be done?",
+  "answer": "**How often must e-KYC requirements be revalidated?**\n\nFinancial institutions must review or revalidate e-KYC requirements at least once every three (3) years [1].\n\n**How often must the production data centre resilience assessment be done?**\n\nThe production data centre resilience assessment must be conducted at least once every three years or when there is a material change in the data centre infrastructure, whichever is earlier [6].",
+  "refused": false,
+  "seconds": 13.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "S06",
+  "type": "several",
+  "split": "tuning",
+  "question": "What are the deadlines for submitting the annual outsourcing plan and the RMiT gap analysis to BNM?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 22.7,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "S07",
+  "type": "several",
+  "split": "tuning",
+  "question": "What are the unplanned downtime limit for critical systems and the time limit for resolving a simple complaint?",
+  "answer": "[1] The unplanned downtime limit for critical systems is not more than 4 hours on a rolling 12 months basis.\n\n[4] The maximum turnaround time for resolving simple complaints is within 5 working days of receiving the complaint.",
+  "refused": false,
+  "seconds": 23.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "S08",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare how long user activity logs in critical systems are kept with how long customer information for selling insurance can stay on mobile devices.",
+  "answer": "[1] User activity logs in critical systems are kept for at least three years [1].\n\n[4] Customer and counterparty information for soliciting insurance in mobile devices can be stored for up to 30 days [2], unless compromised, jailbroken, or rooted, in which case it must be deleted.",
+  "refused": false,
+  "seconds": 10.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "F01",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "And for complex ones?",
+  "answer": "For simple complaints, an FSP must resolve the complaint within 5 working days from the date of receipt of the complaint [2]. For complex complaints, the resolution must be completed within 20 working days from the date of receipt of the complaint [3]. If additional time is needed due to the need for third-party information or documents, the total time can extend to 20 working days [4]. Complex cases may require updates at least once every 10 working days during the investigation [5].",
+  "refused": false,
+  "seconds": 9.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "F02",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "What about cyber drills?",
+  "answer": "[1] Financial institutions must conduct an annual cyber drill exercise to test the effectiveness of their Cyber Incident Response Plan (CIRP) and out-of-band communication methods, involving key stakeholders including board members, senior management, and third-party service providers. The results must be reported to the board in a timely manner. The exercise must include scenarios designed to test escalation, communication, and decision-making processes for different impact levels of cyber incidents, as well as the readiness of CERT and third-party service providers in supporting the recovery process.\n\n[3] National Critical Information Infrastructure (NCII) entities must conduct annual scenario-based testing and simulation exercises, including tabletop exercises, live simulations, and red team and penetration testing. These exercises should involve all relevant stakeholders to ensure collaboration between cyber security and business continuity teams. Realistic scenarios should reflect potential disruptions such as cyber security incidents, natural disasters, critical system failures, and supply chain disruptions. The outcomes of these exercises should be documented and shared with relevant stakeholders to identify strengths, weaknesses, and areas for improvement.",
+  "refused": false,
+  "seconds": 14.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "F03",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "When is that not required?",
+  "answer": "A new material outsourcing arrangement is not required to obtain Bank's written approval if the outsourced activity is to be performed by an affiliate which is a financial institution or a financial holding company [1].",
+  "refused": false,
+  "seconds": 9.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "U01",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the current overnight policy rate?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 15.2,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "U02",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "How much is the fine in ringgit for breaching the RMiT policy?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.9,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "U03",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the minimum capital ratio for a digital bank?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.6,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "U04",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the maximum interest rate a bank can charge on credit cards?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 16.9,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "U05",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "How many days of maternity leave must a bank give its staff?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 3.7,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "U06",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "Who won the last football World Cup?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.1,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H01",
+  "type": "direct",
+  "split": "tuning",
+  "question": "By what date must the e-KYC record for January to June be submitted?",
+  "answer": "The e-KYC record for the period of January to June must be submitted no later than 4 August of the same year [1].",
+  "refused": false,
+  "seconds": 8.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H02",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How often must an FSP follow up with a third party for outstanding complaint information?",
+  "answer": "An FSP must follow up with the relevant third party for outstanding complaint information at least once in every 5 working days [1].",
+  "refused": false,
+  "seconds": 6.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H03",
+  "type": "direct",
+  "split": "tuning",
+  "question": "How should a financial institution handle incompatible activities in data centre operations?",
+  "answer": "A financial institution must segregate incompatible activities in the data centre operations environment to prevent any unauthorised activity. In cases where vendors' or programmers' access to the production environment is necessary, these activities must be properly authorised and monitored [1].",
+  "refused": false,
+  "seconds": 8.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H04",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Who at the bank should be in charge of managing technology risk?",
+  "answer": "[2] A financial institution must designate a Chief Information Security Officer (CISO) to be responsible for the technology risk management function of the financial institution. [1] The board and senior management must exercise effective oversight and address associated risks when engaging third party service providers for critical technology functions and systems.",
+  "refused": false,
+  "seconds": 8.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H05",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Our vendor may go bankrupt. Must we still be able to get at our records?",
+  "answer": "[4] A financial institution must ensure that it has ready access to all its records and information at the service provider with respect to the outsourced activity, including in scenarios where network connectivity is not available, the service provider becomes insolvent, or a dispute resolution process is ongoing. Therefore, yes, you must still be able to get at your records even if your vendor goes bankrupt.",
+  "refused": false,
+  "seconds": 26.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H06",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "Which languages should the product information sheet come in for vulnerable customers?",
+  "answer": "The product information sheet should come in at least two languages for vulnerable customers: Bahasa Malaysia and English [1].",
+  "refused": false,
+  "seconds": 7.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H07",
+  "type": "several",
+  "split": "tuning",
+  "question": "What must be tested before retiring a critical system, and what training must complaints staff get?",
+  "answer": "A financial institution must establish a sound methodology for a rigorous system testing prior to deploying a critical system [3]. For the complaints handling function, staff must be empowered to act decisively and receive adequate and continuous training on the FSP’s complaints handling procedures [4] and [9.4].",
+  "refused": false,
+  "seconds": 22.7,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H08",
+  "type": "several",
+  "split": "tuning",
+  "question": "Compare the final deadline for complaints under exceptional circumstances with the deadline for the July to December e-KYC record.",
+  "answer": "**What is the final deadline for complaints under exceptional circumstances?**\n\n[2] In exceptional circumstances where the FSP is unable to obtain the required information or document from a third party within 30 working days from the date of receipt of the complaint, the Senior Management shall make a final decision or decide on other measures to resolve the complaint in the absence of the relevant information or document no later than 60 working days from the date of receipt of the complaint.\n\n**What is the deadline for the July to December e-KYC record?**\n\n[6] The deadline for the July to December e-KYC record is 4 February of the following year [6].",
+  "refused": false,
+  "seconds": 14.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H09",
+  "type": "follow-up",
+  "split": "tuning",
+  "question": "And the second half of the year?",
+  "answer": "The e-KYC record for the period of July to December must be submitted no later than 4 February of the following year [1]. For the period of January to June, the record must be submitted no later than 4 August of the same year [1].",
+  "refused": false,
+  "seconds": 8.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H10",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What salary should a Chief Information Security Officer be paid?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 8.9,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H11",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the deposit insurance limit per depositor in Malaysia?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.6,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "H12",
+  "type": "unanswerable",
+  "split": "tuning",
+  "question": "What is the best recipe for nasi lemak?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.2,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N01",
+  "type": "direct",
+  "split": "held-out",
+  "question": "What must a network design blueprint show?",
+  "answer": "A network design blueprint must identify all internal and external network interfaces and connectivity, highlighting both physical and logical connectivity between network components and segmentations [1].",
+  "refused": false,
+  "seconds": 9.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N02",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we just phone the customer with our final decision on a complaint?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 17.1,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N03",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we keep our main servers in a flood zone?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 18.6,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N04",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Is a handshake deal with an outside supplier enough?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 36.0,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N05",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Where should we tell the public that we promise to treat them fairly?",
+  "answer": "A FSP shall prominently publish its commitment towards treating financial consumers fairly and how it intends to implement such commitments on its website [2].",
+  "refused": false,
+  "seconds": 18.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N06",
+  "type": "several",
+  "split": "held-out",
+  "question": "How often must the technology audit plan be reviewed, and how often must e-KYC performance records be broken down?",
+  "answer": "The technology audit plan must be reviewed at least once every quarter. e-KYC performance records must be broken down on a monthly basis. [3] [1]",
+  "refused": false,
+  "seconds": 11.5,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N07",
+  "type": "several",
+  "split": "held-out",
+  "question": "Who oversees technology audits, and who is responsible for the day-to-day management of outsourcing risk?",
+  "answer": "[1] and [2] both state that senior management bears primary responsibility for the day-to-day management of outsourcing risk. They also mention that senior management must ensure prompt notification to the Bank of developments concerning outsourcing arrangements that result in material impacts on the financial institution. \n\n[1] outlines specific responsibilities of senior management, including ensuring the adequacy of internal control processes and the effectiveness of management of outsourcing risk. \n\n[2] further elaborates on the responsibilities of senior management, including developing an outsourcing risk management framework, continuously monitoring all outsourcing arrangements, and conducting periodic independent reviews. \n\n[3] and [4] do not directly address the oversight of technology audits or the day-to-day management of outsourcing risk. [5] discusses business continuity planning but does not specify who oversees technology audits. Therefore, based on the provided sources, senior management is responsible for both the day-to-day management of outsourcing risk and ensuring prompt notification to the Bank. Technology audits are not addressed in these documents.",
+  "refused": false,
+  "seconds": 15.7,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N08",
+  "type": "several",
+  "split": "held-out",
+  "question": "Compare what the board must do about e-KYC risks with what the board must do about complaints handling.",
+  "answer": "**What must the board do about e-KYC risks?**\n\nThe Board of a financial institution must set and ensure the effective implementation of appropriate policies and procedures to address e-KYC risks, including operational, IT, money laundering, terrorism financing, proliferation financing (ML/TF/PF), and fraud risks [1]. They must also obtain Board approval on the overall risk appetite and internal framework governing the implementation of e-KYC, addressing high risk or material risk scenarios, variations or exceptions to existing e-KYC products or methods, and internal processes, mitigating controls, and triggers for escalation to the Board [2]. The Board is responsible for ensuring that appropriate levels of performance are maintained in the e-KYC solution and that improvements are undertaken to enhance the solution in a timely manner [3]. Additionally, they must continuously monitor, identify, and address potential vulnerabilities in the e-KYC solution, including adopting appropriate authentication factors and immediate mitigation measures for higher risk products [4-5].\n\n**What must the board do about complaints handling?**\n\nThe Board of a FSP must ensure that the complaints handling framework is overseen and reviewed periodically [6]. They are also responsible for promoting a corporate culture that considers the best interest of financial consumers when handling complaints [6].",
+  "refused": false,
+  "seconds": 20.5,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N09",
+  "type": "several",
+  "split": "held-out",
+  "question": "Where must the Contact Us tab be on the website, and what form must a final complaint decision take?",
+  "answer": "The Contact Us tab must be prominently displayed at the top of the homepage of the website, directing financial consumers to the FSP’s dedicated customer service page [1].\n\nA final complaint decision must be communicated in writing, such as via a letter, e-mail, or other reasonable written form of communication [3]. The decision must include clear and concise explanations, written in plain language, regarding the basis for the final decision [3]. It must also include appropriate prominence to material information that may impact the financial consumer’s interest [3], and a translation for consumers with language barriers [3]. Clear and accurate information on the availability of redress avenues must also be provided [3].",
+  "refused": false,
+  "seconds": 11.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N10",
+  "type": "several",
+  "split": "held-out",
+  "question": "What are the time limits for acknowledging a complaint and for notifying the Bank of the outsourcing plan?",
+  "answer": "**What are the time limits for acknowledging a complaint and for notifying the Bank of the outsourcing plan?**\n\nI could not find this in the policy documents.\n\n**What are the time limits for acknowledging a complaint?**\n\n[8] A FSP shall provide written acknowledgement to financial consumers for complaints received within the next working day. [10] In terms of turnaround time for resolving complaints under exceptional circumstances, where a FSP is unable to obtain the required information or document from the third party within 30 working days as specified in paragraph 11.8, the Senior Management must make a final decision or decide on other measures to resolve the complaint in the absence of the relevant information or document no later than 60 working days from the date of receipt of the complaint.\n\n**What are the time limits for notifying the Bank of the outsourcing plan?**\n\nI could not find this in the policy documents.",
+  "refused": false,
+  "seconds": 60.2,
+  "correct": false,
+  "retrieved": true,
+  "cited": false,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N11",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "And who has to make sure those audits are effective?",
+  "answer": "The board audit committee (BAC) shall be responsible for ensuring the effectiveness of the internal technology audit function [1].",
+  "refused": false,
+  "seconds": 8.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N12",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "Once they reply with everything, how long until we must decide?",
+  "answer": "The decision must be made within 60 working days from the date of receipt of the complaint in exceptional circumstances [4]. For standard cases, the decision must be made within 10 working days from the date of receiving complete information or document from the third party [1]. For simple cases, the decision must be made within 5 working days from the date of receipt of the complaint [3]. For complex cases, the decision must be made within 20 working days from the date of receipt of the complaint [2].",
+  "refused": false,
+  "seconds": 22.4,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N13",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "How many branches must a licensed bank operate?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 5.6,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen2.5:3b",
+  "id": "N14",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "Which cloud provider does BNM recommend?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 21.9,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ }
+]
