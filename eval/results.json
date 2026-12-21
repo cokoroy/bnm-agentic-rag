@@ -2387,29 +2387,6 @@
  {
   "mode": "agentic",
   "model": "qwen3:4b-instruct",
-  "id": "E02",
-  "type": "everyday",
-  "split": "tuning",
-  "question": "How many hours a year can our banking app be down without warning?",
-  "answer": "[2] For critical systems, a financial institution must ensure that the cumulative unplanned downtime affecting the interface with customers or counterparties is not more than 4 hours on a rolling 12-month basis. There is no specific mention of \"without warning\" in the source, and the downtime limit applies to unplanned downtime, not necessarily without warning. Therefore, the policy does not specify a separate limit for downtime without warning. I could not find this in the policy documents.",
-  "refused": false,
-  "seconds": 915.5,
-  "correct": true,
-  "retrieved": true,
-  "cited": true,
-  "path": [
-   "route",
-   "retrieve",
-   "grade",
-   "rewrite",
-   "retrieve",
-   "grade",
-   "answer"
-  ]
- },
- {
-  "mode": "agentic",
-  "model": "qwen3:4b-instruct",
   "id": "E03",
   "type": "everyday",
   "split": "tuning",
@@ -4839,6 +4816,574 @@
    "retrieve",
    "grade",
    "refuse"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N01",
+  "type": "direct",
+  "split": "held-out",
+  "question": "What must a network design blueprint show?",
+  "answer": "A network design blueprint must identify all internal and external network interfaces and connectivity, highlighting both the physical and logical connections between network components and the segmentation of the network[1].",
+  "refused": false,
+  "seconds": 5.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N02",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we just phone the customer with our final decision on a complaint?",
+  "answer": "No. The final decision on a complaint must be communicated in writing (e.g., letter, e‑mail or other reasonable written form) and must include the required explanations and redress information[2]. Written communication is also required as part of the closure procedures for complaints handling[3].",
+  "refused": false,
+  "seconds": 4.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N03",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we keep our main servers in a flood zone?",
+  "answer": "- A financial institution must host critical systems in a dedicated production data‑centre space that **is not located in a disaster‑prone area**[1].  \n- Therefore, keeping the main servers in a flood zone (a disaster‑prone area) would not comply with the requirement.",
+  "refused": false,
+  "seconds": 3.0,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N04",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Is a handshake deal with an outside supplier enough?",
+  "answer": "No. BNM requires that any outsourcing arrangement be governed by a written, legally‑enforceable agreement that sets out the duration, responsibilities, risk and performance standards, information‑security controls, continuous data access, audit rights and other safeguards[1]. A mere handshake deal does not satisfy this mandatory written‑agreement requirement.",
+  "refused": false,
+  "seconds": 11.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N05",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Where should we tell the public that we promise to treat them fairly?",
+  "answer": "The FSP must prominently publish its commitment to treating financial consumers fairly on its website[1].",
+  "refused": false,
+  "seconds": 5.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N06",
+  "type": "several",
+  "split": "held-out",
+  "question": "How often must the technology audit plan be reviewed, and how often must e-KYC performance records be broken down?",
+  "answer": "- The technology audit plan must be reviewed annually, with the review covering critical technology services, third‑party providers, external interfaces, delayed or terminated projects and post‑implementation of new or material enhancements[1].  \n- e‑KYC performance records must be maintained on a monthly basis, with the results segregated each month[3].",
+  "refused": false,
+  "seconds": 2.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N07",
+  "type": "several",
+  "split": "held-out",
+  "question": "Who oversees technology audits, and who is responsible for the day-to-day management of outsourcing risk?",
+  "answer": "- The day‑to‑day management of outsourcing risk is the primary responsibility of senior management[1].  \n- Oversight of technology‑related audits is performed by the internal audit function, which must include outsourcing risk (and therefore related technology risk) in its risk‑based audit plan[2].",
+  "refused": false,
+  "seconds": 2.8,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N08",
+  "type": "several",
+  "split": "held-out",
+  "question": "Compare what the board must do about e-KYC risks with what the board must do about complaints handling.",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 2.2,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N09",
+  "type": "several",
+  "split": "held-out",
+  "question": "Where must the Contact Us tab be on the website, and what form must a final complaint decision take?",
+  "answer": "- The “Contact Us” tab must be displayed **prominently at the top of the homepage** of the FSP’s website, providing one‑click access to the dedicated customer‑service page[1].  \n- The final complaint decision must be communicated **in writing** (e.g., a letter, e‑mail or any other reasonable written form)[3].",
+  "refused": false,
+  "seconds": 1.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N10",
+  "type": "several",
+  "split": "held-out",
+  "question": "What are the time limits for acknowledging a complaint and for notifying the Bank of the outsourcing plan?",
+  "answer": "- The outsourcing plan must be submitted to the Bank within 3 months after the financial institution’s financial year‑end, after board approval [1][2].  \n- The policy does not specify a time limit for acknowledging a complaint; it only requires that a change from a simple to a complex case be communicated to the consumer within 5 working days [4].  \n\nI could not find this in the policy documents.",
+  "refused": false,
+  "seconds": 3.0,
+  "correct": false,
+  "retrieved": false,
+  "cited": false,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N11",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "And who has to make sure those audits are effective?",
+  "answer": "The board audit committee (BAC) is responsible for ensuring the effectiveness of the internal technology audit function, including competence of audit staff, appropriate audit scope, procedures, frequency and prompt closure of corrective actions [1].",
+  "refused": false,
+  "seconds": 2.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N12",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "Once they reply with everything, how long until we must decide?",
+  "answer": "The FSP must finalise its investigation and inform the financial consumer of its decision **within 10 working days** from the date it receives the complete information or document from the third party[1].",
+  "refused": false,
+  "seconds": 2.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N13",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "How many branches must a licensed bank operate?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 2.6,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "normal",
+  "model": "openai/gpt-oss-120b",
+  "id": "N14",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "Which cloud provider does BNM recommend?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 3.2,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "retrieve"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N01",
+  "type": "direct",
+  "split": "held-out",
+  "question": "What must a network design blueprint show?",
+  "answer": "A network design blueprint must identify all internal and external network interfaces and connectivity, and highlight both the physical and logical connectivity between network components as well as network segmentations[1].",
+  "refused": false,
+  "seconds": 4.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N02",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we just phone the customer with our final decision on a complaint?",
+  "answer": "- The final decision on a complaint must be communicated **in writing** (e.g., letter, e‑mail or other reasonable written form) and must include the required information such as explanations, material information, translation if needed, and redress avenues[1].  \n- While the decision must be communicated **immediately** after the investigation, the required written form cannot be replaced by a phone call[2].  \n\nTherefore, you cannot rely solely on a phone call to convey the final decision; a written communication is mandatory.",
+  "refused": false,
+  "seconds": 5.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N03",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Can we keep our main servers in a flood zone?",
+  "answer": "- A financial institution must host critical systems in a dedicated production data‑centre space that **is not located in a disaster‑prone area**[1].  \n- Therefore, keeping the main servers in a flood zone (a disaster‑prone area) would not comply with the requirement.",
+  "refused": false,
+  "seconds": 11.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N04",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Is a handshake deal with an outside supplier enough?",
+  "answer": "A handshake deal is not sufficient; the outsourcing arrangement must be documented in a legally‑enforceable written agreement that includes detailed terms on duration, responsibilities, security controls, data access, audit rights, etc. [1]  \nIn addition, the financial institution must obtain the Bank’s written approval before entering into any new material outsourcing arrangement (or making a significant change to one). [2]",
+  "refused": false,
+  "seconds": 8.6,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N05",
+  "type": "everyday",
+  "split": "held-out",
+  "question": "Where should we tell the public that we promise to treat them fairly?",
+  "answer": "The FSP must prominently publish its commitment to treating financial consumers fairly on its website[1].",
+  "refused": false,
+  "seconds": 3.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N06",
+  "type": "several",
+  "split": "held-out",
+  "question": "How often must the technology audit plan be reviewed, and how often must e-KYC performance records be broken down?",
+  "answer": "**How often must the technology audit plan be reviewed?**\n\nThe technology audit plan must be reviewed annually to ensure appropriate frequency and coverage of critical technology services, third‑party providers, external system interfaces, delayed or prematurely terminated projects, and post‑implementation reviews of new or material enhancements[1].\n\n**How often must e-KYC performance records be broken down?**\n\nFinancial institutions must keep e‑KYC performance records broken down on a monthly basis[6].",
+  "refused": false,
+  "seconds": 5.8,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N07",
+  "type": "several",
+  "split": "held-out",
+  "question": "Who oversees technology audits, and who is responsible for the day-to-day management of outsourcing risk?",
+  "answer": "**Who oversees technology audits?**\n\nThe Board Audit Committee (BAC) is responsible for overseeing technology audits, ensuring the audit function’s effectiveness, staff competence, appropriate scope, procedures, frequency and timely closure of corrective actions[1]. The internal audit function must also have dedicated technology‑audit resources with specialised, professionally certified competencies to carry out those audits[3].\n\n**Who is responsible for the day-to-day management of outsourcing risk?**\n\nSenior management is responsible for the day‑to‑day management of outsourcing risk[6][7].",
+  "refused": false,
+  "seconds": 6.7,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N08",
+  "type": "several",
+  "split": "held-out",
+  "question": "Compare what the board must do about e-KYC risks with what the board must do about complaints handling.",
+  "answer": "**What must the board do about e-KYC risks?**\n\n- The Board must set and ensure the effective implementation of policies and procedures that address all e‑KYC risks—including operational, IT, money‑laundering, terrorism‑financing, proliferation‑financing and fraud risks[1].  \n- It must obtain Board approval of the overall risk appetite and internal framework governing e‑KYC, covering high‑risk scenarios, product or method variations, escalation triggers and any other matters requiring approval[2].  \n- The Board must ensure that the e‑KYC solution’s performance is satisfactory at all times, overseeing regular and timely enhancements and confirming that performance does not undermine the integrity of the identification and verification process[3].\n\n**What must the board do about complaints handling?**\n\n- The Board must ensure that the FSP’s complaints‑handling governance is consistent with BNM’s policy documents, including the Corporate Governance, Fair Treatment of Financial Consumers and Responsibility Mapping policies[8].  \n- It is responsible for overseeing the formulation and effective implementation of the internal governance and control framework for complaints handling[6].  \n- The Board must also ensure periodic review of the relevance and appropriateness of that framework[6].  \n- Additionally, it must promote a corporate culture that is responsive to, and gives due consideration to, financial consumers’ best interests when handling complaints[6].",
+  "refused": false,
+  "seconds": 4.9,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N09",
+  "type": "several",
+  "split": "held-out",
+  "question": "Where must the Contact Us tab be on the website, and what form must a final complaint decision take?",
+  "answer": "**Where must the Contact Us tab be on the website?**\n\nThe “Contact Us” tab must be displayed prominently at the top of the homepage of the FSP’s website, providing one‑click access to the dedicated customer‑service page[1].\n\n**What form must a final complaint decision take?**\n\nThe final decision on a complaint must be communicated in writing – e.g., a letter, e‑mail or any other reasonable written form of communication[6].",
+  "refused": false,
+  "seconds": 4.3,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N10",
+  "type": "several",
+  "split": "held-out",
+  "question": "What are the time limits for acknowledging a complaint and for notifying the Bank of the outsourcing plan?",
+  "answer": "**What are the time limits for acknowledging a complaint?**\n\n- A financial services provider must give a written acknowledgement of a complaint **within the next working day of receiving the complaint**[4].\n\n**What are the time limits for notifying the Bank of the outsourcing plan?**\n\n- A financial institution must submit its board‑approved outsourcing plan to the Bank **within 3 months after the institution’s financial year end**[6].  \n- The board must approve the plan **before** it is submitted to the Bank[8].",
+  "refused": false,
+  "seconds": 7.1,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N11",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "And who has to make sure those audits are effective?",
+  "answer": "- The Board Audit Committee (BAC) is responsible for ensuring the effectiveness of the technology audit function and, by extension, the technology audit plan, including oversight of audit scope, procedures, frequency and prompt closure of corrective actions[1].",
+  "refused": false,
+  "seconds": 3.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N12",
+  "type": "follow-up",
+  "split": "held-out",
+  "question": "Once they reply with everything, how long until we must decide?",
+  "answer": "A bank must finalise its investigation and inform the financial consumer of its decision within **10 working days** from the date it receives the complete information or document from the third party[1].",
+  "refused": false,
+  "seconds": 2.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N13",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "How many branches must a licensed bank operate?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 7.1,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "refuse"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "openai/gpt-oss-120b",
+  "id": "N14",
+  "type": "unanswerable",
+  "split": "held-out",
+  "question": "Which cloud provider does BNM recommend?",
+  "answer": "I could not find this in the policy documents.",
+  "refused": true,
+  "seconds": 11.8,
+  "correct": true,
+  "retrieved": null,
+  "cited": null,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
+  ]
+ },
+ {
+  "mode": "agentic",
+  "model": "qwen3:4b-instruct",
+  "id": "E02",
+  "type": "everyday",
+  "split": "tuning",
+  "question": "How many hours a year can our banking app be down without warning?",
+  "answer": "[2] For critical systems, a financial institution must ensure that the cumulative unplanned downtime affecting the interface with customers or counterparties is not more than 4 hours on a rolling 12-month basis. There is no specific mention of \"without warning\" in the source, and the downtime limit applies to unplanned downtime, not necessarily without warning. Therefore, the policy does not specify a separate limit for downtime without warning. I could not find this in the policy documents.",
+  "refused": false,
+  "seconds": 23.2,
+  "correct": true,
+  "retrieved": true,
+  "cited": true,
+  "path": [
+   "route",
+   "retrieve",
+   "grade",
+   "rewrite",
+   "retrieve",
+   "grade",
+   "answer"
   ]
  }
 ]

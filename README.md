@@ -61,7 +61,7 @@ To use the cloud model on your computer, copy `.streamlit/secrets.toml.example` 
 
 To deploy on [Streamlit Community Cloud](https://share.streamlit.io): choose this repository, set the main file to `app.py`, pick Python 3.12 under Advanced settings, and paste the same `GROQ_API_KEY` line into Secrets. The first start downloads about 900 MB of search models, so it takes a few minutes.
 
-Groq's free plan allows 10 requests a minute and 100 a day per chat model (checked on 21 December 2026), and an agentic question uses about 2 to 7. The app says so when the limit is reached. The test results below are for the model on your computer.
+Groq's free plan allows 10 requests a minute and 100 a day per chat model (checked on 21 December 2026), and an agentic question uses about 2 to 7. The app says so when the limit is reached.
 
 ## How it works
 
@@ -105,6 +105,7 @@ Normal RAG uses the same search and the same answer prompt, without the route, g
 uv run pytest
 uv run python scripts/evaluate.py
 uv run python scripts/evaluate.py --retrieval
+uv run python scripts/evaluate.py --cloud --split held-out --pause 60
 ```
 
 - **pytest** checks the chunking against the real PDFs, the search logic, every branch of the agent and the answer key itself: each expected fact must really be in the paragraph named. It takes a few seconds and needs no model.
@@ -123,6 +124,16 @@ uv run python scripts/evaluate.py --retrieval
 | Median time on a laptop with a 4 GB graphics card | **9.4 s** | 14.1 s |
 
 The gain comes almost entirely from questions that need several facts. On direct questions the two modes tie, and normal RAG is faster.
+
+**Local and cloud models on the same 14 held-out questions**
+
+| Model | Normal RAG | Agentic RAG | Median time, agentic |
+|---|---|---|---|
+| Qwen3 4B, on a laptop | 11 of 14 | 14 of 14 | 23.0 s |
+| gpt-oss-120b, on Groq | 11 of 14 | 14 of 14 | 5.9 s |
+| Qwen2.5 3B, on a laptop | 8 of 14 | 8 of 14 | 17.8 s |
+
+The cloud model ran only these 14 questions, because all 63 would take about three days of Groq's free quota. It is much faster, but it scored no better here: the small local model already gets these right.
 
 **The model matters.** With the smaller Qwen2.5 3B the agent scored 48 of 63 and normal RAG scored 49. An agent loop only helps when the model can plan and judge well enough.
 
