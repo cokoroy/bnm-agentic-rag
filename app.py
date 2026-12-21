@@ -81,7 +81,8 @@ def show_result(result, key: str) -> None:
 def history_text(turns: list[dict]) -> str:
     lines = []
     for turn in turns[-2:]:
-        answer = next(iter(turn["results"].values())).answer
+        results = turn["results"]
+        answer = (results.get(AGENTIC) or results[NORMAL]).answer
         lines.append(f"User: {turn['question']}\nAssistant: {answer[:400]}")
     return "\n".join(lines)
 
@@ -147,8 +148,6 @@ def chat_tab(mode: str, llm, doc_ids: list[str]) -> None:
                 if len(modes) > 1:
                     st.subheader(name)
                 results[name] = ask(question, name, llm, doc_ids, history_text(turns))
-    if len(results) > 1:  # follow-ups should build on the better informed answer
-        results = {AGENTIC: results[AGENTIC], NORMAL: results[NORMAL]}
     turns.append({"question": question, "results": results})
     st.rerun()
 
