@@ -258,21 +258,21 @@ except st.errors.StreamlitSecretNotFoundError:
     pass
 mode, model, doc_ids, problem = sidebar()
 
-chat, evaluation = st.tabs(["Chat", "Evaluation"])
-with evaluation:
+# Not st.tabs: a chat box on the page makes Streamlit jump to the bottom, which hid the top of the results.
+view = st.segmented_control("Page", ["Chat", "Evaluation"], default="Chat", label_visibility="collapsed")
+if view == "Evaluation":
     evaluation_tab()
-with chat:
-    if problem:
-        st.info(problem)
-        st.stop()
-    if not doc_ids:
-        st.warning("Tick at least one document in the sidebar.")
-        st.stop()
-    try:
-        chat_tab(mode, make_llm(model), doc_ids)
-    except CloudLimitReached:
-        st.warning("The free cloud limit is used up for now. Wait a minute and ask again. If that fails, the daily limit is reached.")
+    st.stop()
+if problem:
+    st.info(problem)
+    st.stop()
+if not doc_ids:
+    st.warning("Tick at least one document in the sidebar.")
+    st.stop()
 typed = st.chat_input("Ask about a BNM policy")
 if typed:
     st.session_state.typed = typed
-    st.rerun()
+try:
+    chat_tab(mode, make_llm(model), doc_ids)
+except CloudLimitReached:
+    st.warning("The free cloud limit is used up for now. Wait a minute and ask again. If that fails, the daily limit is reached.")

@@ -47,3 +47,12 @@ def test_cloud_without_a_key_explains_how_to_add_one(monkeypatch):
     app = page(monkeypatch, ["qwen3:4b-instruct"])
     run_on(app).set_value("Cloud").run()
     assert any("GROQ_API_KEY" in i.value for i in app.info)
+
+
+def test_evaluation_page_has_no_chat_box_so_it_opens_at_the_top(monkeypatch):
+    app = page(monkeypatch, ["qwen3:4b-instruct"], key="k")
+    assert app.chat_input
+    app.button_group[0].set_value("Evaluation").run()
+    assert not app.exception
+    assert not app.chat_input
+    assert any("same questions" in s.value for s in app.subheader)
