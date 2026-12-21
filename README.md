@@ -2,6 +2,8 @@
 
 Ask questions about five public Bank Negara Malaysia (BNM) policy documents and get short answers that cite the paragraph and page. By default it runs fully on your own computer: no API key, and no question leaves the machine. It can also use a cloud model, which is how the live version runs.
 
+**Live version:** https://bnm-assistant.streamlit.app (uses a cloud model, and takes a minute to wake up if nobody has visited for 12 hours)
+
 You can switch between **normal RAG** (one search, one answer) and **agentic RAG** (plan, search, check, retry, answer or refuse), or run both side by side.
 
 ## Quick start (Windows)
