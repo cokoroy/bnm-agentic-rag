@@ -47,6 +47,17 @@ Then open http://localhost:8599. The setup only downloads things: the search ind
 - *Slow answers on a laptop*: plug in the charger. On battery the graphics card slows down several times.
 - *Graphics card errors*: set `BNM_NUM_GPU=0` to use the processor only.
 
+## Add, replace or delete policies
+
+When the app runs on your own computer, **Upload documents** in the sidebar takes one or more PDFs. The title, issue date, reference and topics are read from each file, and only that file is indexed.
+
+- A newer version of a policy (same reference or title) replaces the old one. An older or identical one is refused, and an exposure draft is kept as a separate document.
+- The bin icon deletes a document. **Restore original five** undoes every change.
+- Changes are kept in `data/library`, apart from the five policies above, so the test results stay valid.
+- It works best with BNM's numbered layout. Other PDFs are cited by page, and scanned PDFs are refused.
+
+Uploading is off on the live version, because that page is public and its files can be lost when it restarts.
+
 ## Cloud version
 
 **Run on** in the sidebar switches between this computer and the cloud. The search, prompts and agent loop stay the same. On the live version only Cloud works, because its server has no Ollama.
@@ -159,6 +170,7 @@ eval/questions.yaml     test questions with expected facts and paragraphs
 scripts/                build_index.py, evaluate.py
 src/bnm_rag/
   chunking.py           PDF to numbered paragraphs
+  library.py            upload, replace, delete and restore policies
   retrieval.py          hybrid search
   reranker.py           bge reranker
   agent.py              the LangGraph loop

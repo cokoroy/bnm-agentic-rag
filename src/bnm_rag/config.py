@@ -10,6 +10,7 @@ PDF_DIR = ROOT / "data" / "pdfs"
 INDEX_DIR = ROOT / "data" / "index"
 MODEL_DIR = ROOT / "data" / "models"  # downloaded on first use
 EVAL_DIR = ROOT / "eval"
+LIBRARY_DIR = ROOT / "data" / "library"  # documents changed in the app, kept apart from the tested five
 
 OLLAMA_HOST = os.getenv("OLLAMA_HOST_URL", "http://127.0.0.1:11434")
 LLM_MODEL = os.getenv("BNM_LLM", "qwen3:4b-instruct")
@@ -39,10 +40,11 @@ class PolicyDoc:
     filename: str
     url: str
     about: str
+    uploaded: bool = False
 
     @property
     def path(self) -> Path:
-        return PDF_DIR / self.filename
+        return (LIBRARY_DIR / "pdfs" if self.uploaded else PDF_DIR) / self.filename
 
 
 DOCS: dict[str, PolicyDoc] = {

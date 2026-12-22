@@ -56,3 +56,10 @@ def test_evaluation_page_has_no_chat_box_so_it_opens_at_the_top(monkeypatch):
     assert not app.exception
     assert not app.chat_input
     assert any("every model and mode" in s.value for s in app.subheader)
+
+
+def test_upload_is_off_unless_the_page_is_served_to_this_computer_only(monkeypatch):
+    app = page(monkeypatch, [], key="k")
+    upload = next(b for b in app.sidebar.button if b.label == "Upload documents")
+    assert upload.disabled
+    assert not [b for b in app.sidebar.button if (b.key or "").startswith("delete-")]

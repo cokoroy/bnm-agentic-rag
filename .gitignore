@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 data/index/*.log
 data/models/
+data/library/
 .env
 
 eval/*.log

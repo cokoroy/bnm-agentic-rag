@@ -5,11 +5,12 @@ import json
 import re
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 
 from rank_bm25 import BM25Okapi
 
 from .chunking import Chunk, chunk_document
-from .config import CANDIDATES, DOCS, INDEX_DIR, TOP_K
+from .config import CANDIDATES, DOCS, INDEX_DIR, TOP_K, PolicyDoc
 from .embedder import embed, release
 
 CHUNKS_FILE = INDEX_DIR / "chunks.json"
@@ -40,8 +41,14 @@ ALIASES = {
 }
 
 
+def name_pattern(doc: PolicyDoc) -> str:
+    """How a question may name a document. Uploaded ones go by their short name or full title."""
+    names = {doc.short.lower(), re.sub(r"\s*\([^)]*\)", "", doc.title).lower()}
+    return ALIASES.get(doc.id) or "|".join(rf"(?<!\w){re.escape(n)}(?!\w)" for n in sorted(names) if n)
+
+
 def named_documents(text: str) -> list[str]:
-    return [d for d, pattern in ALIASES.items() if re.search(pattern, text.lower())]
+    return [d.id for d in DOCS.values() if re.search(name_pattern(d), text.lower())]
 
 
 def named_paragraphs(query: str) -> tuple[str, list[str]] | None:
@@ -80,43 +87,46 @@ def final_order(reranked: list[str], vector: list[str]) -> list[str]:
     return fuse([reranked, vector], k=5)
 
 
-def _collection():
+def open_collection(folder: Path = INDEX_DIR):
     import chromadb
     from chromadb.config import Settings
 
-    client = chromadb.PersistentClient(str(INDEX_DIR / "chroma"), settings=Settings(anonymized_telemetry=False))
+    client = chromadb.PersistentClient(str(folder / "chroma"), settings=Settings(anonymized_telemetry=False))
     return client.get_or_create_collection(COLLECTION, metadata={"hnsw:space": "cosine"}, embedding_function=None)
+
+
+def embed_chunks(chunks: list[Chunk], progress=print) -> list[list[float]]:
+    vectors: list[list[float]] = []
+    for i in range(0, len(chunks), 32):
+        vectors += embed([c.search_text for c in chunks[i : i + 32]], on_gpu=True)
+        progress(f"Indexed {len(vectors)} of {len(chunks)} chunks")
+    release()
+    return vectors
 
 
 def build_index(progress=print) -> int:
     INDEX_DIR.mkdir(parents=True, exist_ok=True)
     chunks = [c for doc in DOCS.values() for c in chunk_document(doc)]
-    collection = _collection()
+    vectors = embed_chunks(chunks, progress)
+    collection = open_collection()
     if old := collection.get(include=[])["ids"]:
         collection.delete(ids=old)
-    for i in range(0, len(chunks), 32):
-        batch = chunks[i : i + 32]
-        collection.add(
-            ids=[c.id for c in batch],
-            embeddings=embed([c.search_text for c in batch], on_gpu=True),
-            metadatas=[{"doc_id": c.doc_id} for c in batch],
-        )
-        progress(f"Indexed {min(i + 32, len(chunks))} of {len(chunks)} chunks")
+    collection.add(ids=[c.id for c in chunks], embeddings=vectors, metadatas=[{"doc_id": c.doc_id} for c in chunks])
     CHUNKS_FILE.write_text(json.dumps([c.to_dict() for c in chunks], ensure_ascii=False), encoding="utf-8")
-    release()
     return len(chunks)
 
 
 class Retriever:
-    def __init__(self) -> None:
-        if not CHUNKS_FILE.exists():
+    def __init__(self, folder: Path = INDEX_DIR) -> None:
+        chunks_file = folder / "chunks.json"
+        if not chunks_file.exists():
             raise FileNotFoundError("The index has not been built yet. Run: uv run python scripts/build_index.py")
         from .reranker import Reranker
 
-        chunks = [Chunk(**c) for c in json.loads(CHUNKS_FILE.read_text(encoding="utf-8"))]
+        chunks = [Chunk(**c) for c in json.loads(chunks_file.read_text(encoding="utf-8"))]
         self.chunks = {c.id: c for c in chunks}
         self.keywords = KeywordIndex(chunks)
-        self.vectors = _collection()
+        self.vectors = open_collection(folder)
         self.reranker = Reranker()
 
     def vector_ids(self, query: str, k: int, doc_ids: list[str] | None = None) -> list[str]:

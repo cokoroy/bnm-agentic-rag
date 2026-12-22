@@ -7,14 +7,14 @@ import os
 import pandas as pd
 import streamlit as st
 
-from bnm_rag import embedder
+from bnm_rag import embedder, library
 from bnm_rag.agent import run_agent
 from bnm_rag.answering import normal_rag, source_label
-from bnm_rag.config import CLOUD_MODEL, CLOUD_PREFIX, DOCS, EMBED_MODEL, LLM_MODEL
+from bnm_rag.config import CLOUD_MODEL, CLOUD_PREFIX, DOCS, EMBED_MODEL, INDEX_DIR, LLM_MODEL
 from bnm_rag.evaluation import RESULTS_FILE, RETRIEVAL_FILE, load_json, performance
 from bnm_rag.llm import CloudLimitReached, make_llm
 from bnm_rag.pages import page_image
-from bnm_rag.retrieval import get_retriever
+from bnm_rag.retrieval import Retriever
 
 AGENTIC, NORMAL, BOTH = "Agentic RAG", "Normal RAG", "Both, side by side"
 LOCAL, CLOUD = "This computer", "Cloud"
@@ -30,9 +30,19 @@ ICONS = {"route": "🧭", "retrieve": "🔎", "grade": "⚖️", "rewrite": "✏
 st.set_page_config(page_title="BNM Compliance Assistant", page_icon="📘", layout="wide")
 
 
+def uploads_allowed() -> bool:
+    """Only when the page is served to this computer alone. The live site is public, so it stays read-only."""
+    return st.get_option("server.address") in ("localhost", "127.0.0.1")
+
+
+@st.cache_resource(show_spinner=False)
+def load_library() -> None:
+    library.load()
+
+
 @st.cache_resource(show_spinner="Loading the search index and reranker...")
 def retriever():
-    return get_retriever()
+    return Retriever(library.index_dir() if uploads_allowed() else INDEX_DIR)
 
 
 @st.cache_data(ttl=30)
@@ -63,9 +73,10 @@ def show_sources(result, key: str) -> None:
         with st.expander(f"[{n}] {source_label(hit)}"):
             st.caption(chunk.section)
             st.markdown(html.escape(chunk.text, quote=False).replace("\n", "  \n"))
-            if st.toggle("Show the PDF page", key=f"{key}-{n}"):
+            if chunk.doc_id in DOCS and st.toggle("Show the PDF page", key=f"{key}-{n}"):
                 st.image(cached_page_image(chunk.doc_id, chunk.page, chunk.para, chunk.text))
-            st.link_button("Open on bnm.gov.my", f"{DOCS[chunk.doc_id].url}#page={chunk.page}")
+            if chunk.doc_id in DOCS and DOCS[chunk.doc_id].url:  # uploaded files have no web address
+                st.link_button("Open on bnm.gov.my", f"{DOCS[chunk.doc_id].url}#page={chunk.page}")
 
 
 def show_result(result, key: str) -> None:
@@ -217,6 +228,8 @@ def evaluation_tab() -> None:
     count = rows["id"].nunique()
     size = f"{count} questions" if count == total else f"The {count} held-out questions of {total}, to fit the free cloud limit"
     st.caption(f"{size}, model {model}. Answers are scored by fixed rules, not by another model.")
+    if uploads_allowed() and library.changed():
+        st.caption("These results were measured on the original five policies, not on the documents you changed.")
     summary = [
         {
             "Mode": names[mode], "Correct answers": percent(g["correct"]), "Right paragraphs found": percent(g["retrieved"]),
@@ -258,6 +271,79 @@ def evaluation_tab() -> None:
     st.dataframe(detail[["id", "type", "mode", "question", "answer", "correct", "retrieved", "cited", "seconds", "path"]], hide_index=True, width="stretch")
 
 
+def documents_changed(messages: list[tuple[str, str]]) -> None:
+    """Load the new index and start a new chat, so no old answer cites text that is gone."""
+    retriever.clear()
+    cached_page_image.clear()
+    st.session_state.turns = []
+    st.session_state.library_messages = messages
+    st.rerun()
+
+
+@st.dialog("Upload documents", width="medium")
+def upload_dialog() -> None:
+    files = st.file_uploader("Drag PDF files here, or browse", type="pdf", accept_multiple_files=True)
+    st.caption(
+        "The title, issue date and reference are read from each PDF. A newer version of a policy replaces the old one. "
+        "The chat is cleared when the documents change."
+    )
+    if not st.button("Submit", type="primary", disabled=not files, width="stretch"):
+        return
+    messages = []
+    with st.status("Reading and indexing...", expanded=True) as status:
+        for n, file in enumerate(files, 1):
+            status.update(label=f"File {n} of {len(files)}: {file.name}")
+            line = st.empty()
+            try:
+                messages.append(("success", library.add(file.name, file.getvalue(), line.caption)))
+            except library.NotAdded as reason:
+                messages.append(("warning", f"{file.name} was not added: {reason}"))
+            except ConnectionError:
+                messages.append(("error", f"{file.name} was not added, because Ollama stopped responding. Start it and try again."))
+    documents_changed(messages)
+
+
+@st.dialog("Delete this document?")
+def delete_dialog(doc_id: str) -> None:
+    doc = DOCS[doc_id]
+    st.write(f"**{doc.title}** will no longer be searched. The chat is also cleared.")
+    st.caption("This is your uploaded file, so keep your own copy." if doc.uploaded else "This is one of the original five, so you can restore it later.")
+    if st.button("Delete", type="primary", width="stretch"):
+        library.remove(doc_id)
+        documents_changed([("success", f"Deleted {doc.title}.")])
+
+
+@st.dialog("Restore the original five?")
+def reset_dialog() -> None:
+    st.write("This removes every uploaded document and brings back the original five policies. The chat is also cleared.")
+    if st.button("Restore", type="primary", width="stretch"):
+        library.reset()
+        documents_changed([("success", "The original five policies are back.")])
+
+
+def document_list() -> list[str]:
+    """The ticked documents, with the buttons to change the list when the app runs on this computer."""
+    can_edit, ticked = uploads_allowed(), []
+    st.markdown("**Documents**")
+    if st.button("Upload documents", icon=":material/upload_file:", width="stretch", disabled=not can_edit,
+                 help=None if can_edit else "Works only when you run the app on your own computer, because this page is public."):
+        upload_dialog()
+    rows = st.container(gap="xxsmall")
+    for doc in list(DOCS.values()):
+        about = ", ".join(filter(None, [doc.title, doc.reference, f"issued {doc.issued}" if doc.issued else "issue date not found"]))
+        if can_edit:
+            left, right = rows.columns([6, 1], vertical_alignment="center")
+            if right.button("", icon=":material/delete:", key=f"delete-{doc.id}", type="tertiary", help=f"Delete {doc.title}", disabled=len(DOCS) == 1):
+                delete_dialog(doc.id)
+        else:
+            left = rows
+        if left.checkbox(doc.title, value=True, help=about):
+            ticked.append(doc.id)
+    if can_edit and library.changed() and st.button("Restore original five", width="stretch"):
+        reset_dialog()
+    return ticked
+
+
 def sidebar() -> tuple[str, str | None, list[str], str]:
     """Returns the mode, the model (None when it cannot run), the documents and why it cannot run."""
     local, key, problem = local_models(), os.getenv("GROQ_API_KEY"), ""
@@ -281,8 +367,7 @@ def sidebar() -> tuple[str, str | None, list[str], str]:
             )
         models = [] if problem else local if place == LOCAL else [CLOUD_MODEL]
         model = st.selectbox("Model", models, index=models.index(LLM_MODEL) if LLM_MODEL in models else 0) if models else None
-        st.markdown("**Documents**")
-        doc_ids = [d.id for d in DOCS.values() if st.checkbox(d.title, value=True, help=f"{d.reference}, issued {d.issued}")]
+        doc_ids = document_list()
         if st.button("Clear chat", width="stretch"):
             st.session_state.turns = []
         privacy = "Runs fully on this computer." if place == LOCAL else "Your question and the paragraphs found are sent to the cloud model."
@@ -295,7 +380,11 @@ try:  # Streamlit Cloud keeps the key in its secrets store
         os.environ["GROQ_API_KEY"] = key
 except st.errors.StreamlitSecretNotFoundError:
     pass
+if uploads_allowed():
+    load_library()
 mode, model, doc_ids, problem = sidebar()
+for kind, message in st.session_state.pop("library_messages", []):
+    getattr(st, kind)(message)
 
 # Not st.tabs: a chat box on the page makes Streamlit jump to the bottom, which hid the top of the results.
 view = st.segmented_control("Page", ["Chat", "Evaluation"], default="Chat", label_visibility="collapsed")
