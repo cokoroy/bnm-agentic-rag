@@ -11,7 +11,7 @@ from bnm_rag import embedder
 from bnm_rag.agent import run_agent
 from bnm_rag.answering import normal_rag, source_label
 from bnm_rag.config import CLOUD_MODEL, CLOUD_PREFIX, DOCS, EMBED_MODEL, LLM_MODEL
-from bnm_rag.evaluation import RESULTS_FILE, RETRIEVAL_FILE, load_json
+from bnm_rag.evaluation import RESULTS_FILE, RETRIEVAL_FILE, load_json, performance
 from bnm_rag.llm import CloudLimitReached, make_llm
 from bnm_rag.pages import page_image
 from bnm_rag.retrieval import get_retriever
@@ -157,6 +157,52 @@ def where_it_ran(model: str) -> str:
     return f"{model} ({'cloud' if model == CLOUD_MODEL else 'local'})"
 
 
+MODE_COLORS = {NORMAL: "#257de0", AGENTIC: "#f47230"}  # categorical slots 1 and 2, checked for colour blindness
+
+
+def dumbbell(table: pd.DataFrame, field: str, title: str, fmt: str, order: list[str]):
+    """Each model on its own row, with its normal and agentic results joined by a line."""
+    import altair as alt
+
+    y = alt.Y("Run:N", sort=order, title=None, scale=alt.Scale(domain=order), axis=alt.Axis(labelLimit=260, labelPadding=8))
+    base = alt.Chart(table).encode(y=y)
+    line = base.mark_rule(strokeWidth=2, color="#c3c3c3").encode(x=f"min({field}):Q", x2=f"max({field}):Q")
+    # Equal results would hide one dot under the other, so each mode sits slightly above or below the line.
+    dots = base.mark_circle(size=140, opacity=1, stroke="white", strokeWidth=2).encode(
+        yOffset=alt.YOffset("Mode:N", sort=list(MODE_COLORS), scale=alt.Scale(domain=list(MODE_COLORS), range=[14, 30])),
+        x=alt.X(f"{field}:Q", title=title, scale=alt.Scale(zero=True)),
+        color=alt.Color("Mode:N", scale=alt.Scale(domain=list(MODE_COLORS), range=list(MODE_COLORS.values())),
+                        legend=alt.Legend(orient="top", title=None)),
+        tooltip=["Run", "Mode", alt.Tooltip(f"{field}:Q", format=fmt, title=title)],
+    )
+    return (line + dots).properties(height=alt.Step(44))
+
+
+def performance_section(rows: pd.DataFrame, names: dict) -> None:
+    st.subheader("Performance: every model and mode")
+    table = performance(rows.to_dict("records"))
+    table["Run"] = table["Model"].map(where_it_ran)
+    table["Mode"] = table["Mode"].map(names)
+    shared = table[table["Questions"].str.endswith("shared")]
+    order = [where_it_ran(m) for m in sorted(table["Model"].unique(), key=lambda m: (m == CLOUD_MODEL, m != LLM_MODEL))]
+    st.caption(f"The charts use the {shared['Questions'].iloc[0].split()[0]} held-out questions that every model answered in both modes. Hover a dot for its value.")
+    st.altair_chart(dumbbell(shared, "Correct %", "Correct answers (%)", ".0f", order), use_container_width=True)
+    st.altair_chart(dumbbell(shared, "Median seconds", "Median seconds per question (lower is faster)", ".1f", order), use_container_width=True)
+    table = table.assign(order=table["Run"].map(order.index), mode_order=table["Mode"].map([NORMAL, AGENTIC].index))
+    table = table.sort_values(["Questions", "order", "mode_order"], key=lambda c: c if c.name != "Questions" else c.str.startswith("all"))
+    table["Questions"] = table["Questions"].map(lambda q: f"all {q.split()[1]}, local only" if q.startswith("all") else f"{q.split()[0]} held-out, every model")
+    st.dataframe(
+        table[["Questions", "Run", "Mode", "Correct %", "Right paragraph cited %", "Median seconds", "Slowest 10% from (s)",
+               "Searches per question", "Retried %"]].rename(columns={"Run": "Model"}),
+        hide_index=True, width="stretch",
+        column_config={c: st.column_config.ProgressColumn(c, format="%d%%", min_value=0, max_value=100) for c in ("Correct %", "Right paragraph cited %")},
+    )
+    st.caption(
+        "Local times are on a laptop with a 4 GB graphics card, plugged in. Cloud times are on Groq's free plan and include its waits. "
+        "Retried % is how often the agent rewrote a search. The rows for all questions only include models that answered all of them."
+    )
+
+
 def evaluation_tab() -> None:
     rows = pd.DataFrame(load_json(RESULTS_FILE))
     if rows.empty:
@@ -184,14 +230,7 @@ def evaluation_tab() -> None:
         column_config={c: bar(c) for c in ("Correct answers", "Right paragraphs found", "Right paragraphs cited")}
         | {"Median seconds": st.column_config.NumberColumn(format="%.1f")},
     )
-    answered = [set(g["id"]) for _, g in every_model.groupby(["model", "mode"])]
-    shared = set.intersection(*answered) if len(answered) == 2 * len(tested) else set()
-    if len(tested) > 1 and shared:
-        st.subheader("Every model on the same questions")
-        same = every_model[every_model["id"].isin(shared)].groupby(["model", "mode"])["correct"].sum().unstack().reindex(tested)
-        table = [{"Model": where_it_ran(m), NORMAL: f"{int(r['normal'])} of {len(shared)}", AGENTIC: f"{int(r['agentic'])} of {len(shared)}"} for m, r in same.iterrows()]
-        st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch")
-        st.caption("Only questions that every model has answered in both modes are counted here.")
+    performance_section(every_model, names)
     st.subheader("Correct answers by question type")
     by_type = rows.assign(mode=rows["mode"].map(names)).groupby(["type", "mode"], sort=False)["correct"].agg(["sum", "count"])
     by_type["score"] = by_type["sum"].astype(int).astype(str) + " of " + by_type["count"].astype(str)

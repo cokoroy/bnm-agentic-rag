@@ -50,3 +50,24 @@ def test_every_expected_fact_really_is_in_the_paragraph_named(q):
 
 
 CHUNKS: list = []
+
+
+def test_performance_compares_models_on_shared_questions_and_labels_the_set():
+    from bnm_rag.evaluation import performance
+
+    def row(model, mode, id_, correct, seconds, path):
+        return {"model": model, "mode": mode, "id": id_, "correct": correct, "retrieved": True, "cited": correct,
+                "seconds": seconds, "path": path, "split": "held-out" if id_.startswith("N") else "tuning"}
+
+    rows = [
+        row("local", "normal", "N1", True, 4, ["retrieve"]), row("local", "agentic", "N1", True, 8, ["route", "retrieve", "rewrite", "retrieve"]),
+        row("local", "normal", "D1", False, 6, ["retrieve"]), row("local", "agentic", "D1", True, 10, ["route", "retrieve"]),
+        row("cloud", "normal", "N1", False, 2, ["retrieve"]), row("cloud", "agentic", "N1", True, 3, ["route", "retrieve"]),
+    ]
+    table = performance(rows)
+    shared = table[table["Questions"] == "1 shared"]
+    assert set(shared["Model"]) == {"local", "cloud"} and len(shared) == 4
+    full = table[table["Questions"] == "all 2"]
+    assert list(full["Model"]) == ["local", "local"]
+    agent = shared[(shared["Model"] == "local") & (shared["Mode"] == "agentic")].iloc[0]
+    assert (agent["Correct %"], agent["Searches per question"], agent["Retried %"]) == (100, 2, 100)

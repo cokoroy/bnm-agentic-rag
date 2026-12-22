@@ -55,4 +55,4 @@ def test_evaluation_page_has_no_chat_box_so_it_opens_at_the_top(monkeypatch):
     app.button_group[0].set_value("Evaluation").run()
     assert not app.exception
     assert not app.chat_input
-    assert any("same questions" in s.value for s in app.subheader)
+    assert any("every model and mode" in s.value for s in app.subheader)

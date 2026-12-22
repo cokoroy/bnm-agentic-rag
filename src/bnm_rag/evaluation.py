@@ -52,3 +52,33 @@ def score(question: dict, result: Result) -> dict:
         "cited": covers(question["evidence"], [h.chunk for h in result.cited]) if answerable else None,
         "path": [s["node"] for s in result.steps],
     }
+
+
+def performance(rows: list[dict]) -> "pd.DataFrame":
+    """One row per model and mode. Every model on the questions they all answered, then each model on all it answered."""
+    import pandas as pd
+
+    data = pd.DataFrame(rows)
+    groups = data.groupby(["model", "mode"])
+    shared = set.intersection(*(set(g["id"]) for _, g in groups))
+    every = data["id"].nunique()
+
+    def summary(part: pd.DataFrame, label: str) -> list[dict]:
+        out = []
+        for (model, mode), g in part.groupby(["model", "mode"], sort=False):
+            answerable = g[g["retrieved"].notna()]
+            out.append({
+                "Questions": label, "Model": model, "Mode": mode,
+                "Correct %": round(100 * g["correct"].astype(bool).mean()),
+                "Right paragraph cited %": round(100 * answerable["cited"].astype(bool).mean()) if len(answerable) else None,
+                "Median seconds": round(float(g["seconds"].median()), 1),
+                "Slowest 10% from (s)": round(float(g["seconds"].quantile(0.9)), 1),
+                "Searches per question": round(float(g["path"].map(lambda p: p.count("retrieve")).mean()), 1),
+                "Retried %": round(100 * g["path"].map(lambda p: "rewrite" in p).mean()),
+            })
+        return out
+
+    table = summary(data[data["id"].isin(shared)], f"{len(shared)} shared")
+    complete = [m for m, g in data.groupby("model") if g["id"].nunique() == every]
+    table += summary(data[data["model"].isin(complete)], f"all {every}")
+    return pd.DataFrame(table)
