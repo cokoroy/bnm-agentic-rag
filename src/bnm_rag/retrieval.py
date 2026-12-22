@@ -11,7 +11,7 @@ from rank_bm25 import BM25Okapi
 
 from .chunking import Chunk, chunk_document
 from .config import CANDIDATES, DOCS, INDEX_DIR, TOP_K, PolicyDoc
-from .embedder import embed, release
+from .embedder import backend, embed, release
 
 CHUNKS_FILE = INDEX_DIR / "chunks.json"
 COLLECTION = "bnm_policies"
@@ -97,8 +97,9 @@ def open_collection(folder: Path = INDEX_DIR):
 
 def embed_chunks(chunks: list[Chunk], progress=print) -> list[list[float]]:
     vectors: list[list[float]] = []
-    for i in range(0, len(chunks), 32):
-        vectors += embed([c.search_text for c in chunks[i : i + 32]], on_gpu=True)
+    size = 4 if backend() == "onnx" else 32  # small batches keep memory low on the live server
+    for i in range(0, len(chunks), size):
+        vectors += embed([c.search_text for c in chunks[i : i + size]], on_gpu=True)
         progress(f"Indexed {len(vectors)} of {len(chunks)} chunks")
     release()
     return vectors
@@ -117,7 +118,7 @@ def build_index(progress=print) -> int:
 
 
 class Retriever:
-    def __init__(self, folder: Path = INDEX_DIR) -> None:
+    def __init__(self, folder: Path = INDEX_DIR, reranker=None) -> None:
         chunks_file = folder / "chunks.json"
         if not chunks_file.exists():
             raise FileNotFoundError("The index has not been built yet. Run: uv run python scripts/build_index.py")
@@ -127,7 +128,7 @@ class Retriever:
         self.chunks = {c.id: c for c in chunks}
         self.keywords = KeywordIndex(chunks)
         self.vectors = open_collection(folder)
-        self.reranker = Reranker()
+        self.reranker = reranker or Reranker()
 
     def vector_ids(self, query: str, k: int, doc_ids: list[str] | None = None) -> list[str]:
         where = {"doc_id": {"$in": doc_ids}} if doc_ids else None

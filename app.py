@@ -10,10 +10,11 @@ import streamlit as st
 from bnm_rag import embedder, library
 from bnm_rag.agent import run_agent
 from bnm_rag.answering import normal_rag, source_label
-from bnm_rag.config import CLOUD_MODEL, CLOUD_PREFIX, DOCS, EMBED_MODEL, INDEX_DIR, LLM_MODEL
+from bnm_rag.config import CLOUD_MODEL, CLOUD_PREFIX, DOCS, EMBED_MODEL, LLM_MODEL
 from bnm_rag.evaluation import RESULTS_FILE, RETRIEVAL_FILE, load_json, performance
 from bnm_rag.llm import CloudLimitReached, make_llm
 from bnm_rag.pages import page_image
+from bnm_rag.reranker import Reranker
 from bnm_rag.retrieval import Retriever
 
 AGENTIC, NORMAL, BOTH = "Agentic RAG", "Normal RAG", "Both, side by side"
@@ -30,19 +31,14 @@ ICONS = {"route": "🧭", "retrieve": "🔎", "grade": "⚖️", "rewrite": "✏
 st.set_page_config(page_title="BNM Compliance Assistant", page_icon="📘", layout="wide")
 
 
-def uploads_allowed() -> bool:
-    """Only when the page is served to this computer alone. The live site is public, so it stays read-only."""
-    return st.get_option("server.address") in ("localhost", "127.0.0.1")
+@st.cache_resource(show_spinner="Loading the reranker...")
+def reranker():
+    return Reranker()  # kept when the documents change, so two copies never sit in memory
 
 
-@st.cache_resource(show_spinner=False)
-def load_library() -> None:
-    library.load()
-
-
-@st.cache_resource(show_spinner="Loading the search index and reranker...")
+@st.cache_resource(show_spinner="Loading the search index...")
 def retriever():
-    return Retriever(library.index_dir() if uploads_allowed() else INDEX_DIR)
+    return Retriever(library.index_dir(), reranker())
 
 
 @st.cache_data(ttl=30)
@@ -228,7 +224,7 @@ def evaluation_tab() -> None:
     count = rows["id"].nunique()
     size = f"{count} questions" if count == total else f"The {count} held-out questions of {total}, to fit the free cloud limit"
     st.caption(f"{size}, model {model}. Answers are scored by fixed rules, not by another model.")
-    if uploads_allowed() and library.changed():
+    if library.changed():
         st.caption("These results were measured on the original five policies, not on the documents you changed.")
     summary = [
         {
@@ -285,7 +281,7 @@ def upload_dialog() -> None:
     files = st.file_uploader("Drag PDF files here, or browse", type="pdf", accept_multiple_files=True)
     st.caption(
         "The title, issue date and reference are read from each PDF. A newer version of a policy replaces the old one. "
-        "The chat is cleared when the documents change."
+        "The chat is cleared when the documents change. A long policy can take a few minutes on the live site."
     )
     if not st.button("Submit", type="primary", disabled=not files, width="stretch"):
         return
@@ -305,7 +301,10 @@ def upload_dialog() -> None:
 
 @st.dialog("Delete this document?")
 def delete_dialog(doc_id: str) -> None:
-    doc = DOCS[doc_id]
+    doc = DOCS.get(doc_id)
+    if doc is None:  # another visitor was faster
+        st.write("This document is already deleted.")
+        return
     st.write(f"**{doc.title}** will no longer be searched. The chat is also cleared.")
     st.caption("This is your uploaded file, so keep your own copy." if doc.uploaded else "This is one of the original five, so you can restore it later.")
     if st.button("Delete", type="primary", width="stretch"):
@@ -322,24 +321,20 @@ def reset_dialog() -> None:
 
 
 def document_list() -> list[str]:
-    """The ticked documents, with the buttons to change the list when the app runs on this computer."""
-    can_edit, ticked = uploads_allowed(), []
+    """The ticked documents, with the buttons to change the list."""
+    ticked = []
     st.markdown("**Documents**")
-    if st.button("Upload documents", icon=":material/upload_file:", width="stretch", disabled=not can_edit,
-                 help=None if can_edit else "Works only when you run the app on your own computer, because this page is public."):
+    if st.button("Upload documents", icon=":material/upload_file:", width="stretch"):
         upload_dialog()
     rows = st.container(gap="xxsmall")
     for doc in list(DOCS.values()):
         about = ", ".join(filter(None, [doc.title, doc.reference, f"issued {doc.issued}" if doc.issued else "issue date not found"]))
-        if can_edit:
-            left, right = rows.columns([6, 1], vertical_alignment="center")
-            if right.button("", icon=":material/delete:", key=f"delete-{doc.id}", type="tertiary", help=f"Delete {doc.title}", disabled=len(DOCS) == 1):
-                delete_dialog(doc.id)
-        else:
-            left = rows
+        left, right = rows.columns([6, 1], vertical_alignment="center")
+        if right.button("", icon=":material/delete:", key=f"delete-{doc.id}", type="tertiary", help=f"Delete {doc.title}", disabled=len(DOCS) == 1):
+            delete_dialog(doc.id)
         if left.checkbox(doc.title, value=True, help=about):
             ticked.append(doc.id)
-    if can_edit and library.changed() and st.button("Restore original five", width="stretch"):
+    if library.changed() and st.button("Restore original five", width="stretch"):
         reset_dialog()
     return ticked
 
@@ -380,8 +375,7 @@ try:  # Streamlit Cloud keeps the key in its secrets store
         os.environ["GROQ_API_KEY"] = key
 except st.errors.StreamlitSecretNotFoundError:
     pass
-if uploads_allowed():
-    load_library()
+library.load()
 mode, model, doc_ids, problem = sidebar()
 for kind, message in st.session_state.pop("library_messages", []):
     getattr(st, kind)(message)

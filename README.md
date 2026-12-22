@@ -49,14 +49,14 @@ Then open http://localhost:8599. The setup only downloads things: the search ind
 
 ## Add, replace or delete policies
 
-When the app runs on your own computer, **Upload documents** in the sidebar takes one or more PDFs. The title, issue date, reference and topics are read from each file, and only that file is indexed.
+**Upload documents** in the sidebar takes one or more PDFs. The title, issue date, reference and topics are read from each file, and only that file is indexed.
 
 - A newer version of a policy (same reference or title) replaces the old one. An older or identical one is refused, and an exposure draft is kept as a separate document.
 - The bin icon deletes a document. **Restore original five** undoes every change.
 - Changes are kept in `data/library`, apart from the five policies above, so the test results stay valid.
 - It works best with BNM's numbered layout. Other PDFs are cited by page, and scanned PDFs are refused.
 
-Uploading is off on the live version, because that page is public and its files can be lost when it restarts.
+The live version has no login, so every visitor shares the same documents, and changes there are lost when it restarts. Indexing is also slower there, because it has no graphics card. A real deployment would need an admin login and permanent storage.
 
 ## Cloud version
 

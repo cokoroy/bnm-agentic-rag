@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import threading
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, replace
 from datetime import datetime
@@ -23,6 +24,8 @@ from .retrieval import embed_chunks, open_collection
 ORIGINALS = dict(DOCS)
 FEW_PARAGRAPHS = 5  # fewer than this and the PDF is probably not in BNM's numbered layout
 MAX_TOPICS = 15
+MAX_PAGES = 300
+LOCK = threading.RLock()  # one change at a time, since every visitor shares the same documents
 ISSUED = re.compile(r"Issued on\s*:?\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})", re.I)
 REFERENCE = re.compile(r"BNM/RH/([A-Z]+)\s*\d+[\s-]*\d+")
 NOT_TITLES = re.compile(r"^(policy document|exposure draft|guidelines?|discussion paper)$", re.I)
@@ -58,6 +61,8 @@ def index_dir() -> Path:
 
 def _show(docs: dict[str, PolicyDoc]) -> None:
     """DOCS is shared by every module, so it is updated in place."""
+    if list(DOCS.items()) == list(docs.items()):
+        return
     DOCS.clear()
     DOCS.update(docs)
 
@@ -151,6 +156,13 @@ def _start_copy() -> None:
     (config.LIBRARY_DIR / "chunks.json").write_bytes((INDEX_DIR / "chunks.json").read_bytes())
 
 
+def _write(path: Path, content) -> None:
+    """Written beside the file, then swapped in, so nobody reads half a file."""
+    draft = path.with_suffix(".tmp")
+    draft.write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
+    draft.replace(path)
+
+
 def _save(docs: dict[str, PolicyDoc], doc_id: str, chunks: list[Chunk], vectors: list[list[float]]) -> None:
     """Swap one document's pieces for new ones. No pieces means the document is deleted."""
     _start_copy()
@@ -159,17 +171,24 @@ def _save(docs: dict[str, PolicyDoc], doc_id: str, chunks: list[Chunk], vectors:
     if chunks:
         collection.add(ids=[c.id for c in chunks], embeddings=vectors, metadatas=[{"doc_id": c.doc_id} for c in chunks])
     kept = [c for c in json.loads(chunks_file.read_text(encoding="utf-8")) if c["doc_id"] != doc_id]
-    chunks_file.write_text(json.dumps(kept + [c.to_dict() for c in chunks], ensure_ascii=False), encoding="utf-8")
-    _docs_file().write_text(json.dumps([asdict(d) for d in docs.values()], ensure_ascii=False, indent=1), encoding="utf-8")
+    _write(chunks_file, kept + [c.to_dict() for c in chunks])
+    _write(_docs_file(), [asdict(d) for d in docs.values()])
     _show(docs)
 
 
 def add(filename: str, data: bytes, progress: Callable[[str], None] = print) -> str:
     """Index one PDF. Returns a message for the user, or raises NotAdded with the reason."""
+    with LOCK:
+        return _add(filename, data, progress)
+
+
+def _add(filename: str, data: bytes, progress: Callable[[str], None]) -> str:
     try:
         with pymupdf.open(stream=data, filetype="pdf") as pdf:
             if pdf.needs_pass:
                 raise NotAdded("it is locked with a password.")
+            if len(pdf) > MAX_PAGES:
+                raise NotAdded(f"it has {len(pdf)} pages and the limit is {MAX_PAGES}.")
             if not any(page.get_text().strip() for page in pdf):
                 raise NotAdded("it has no readable text. It is probably a scan.")
             details = read_details(pdf, filename)
@@ -219,20 +238,24 @@ def add(filename: str, data: bytes, progress: Callable[[str], None] = print) -> 
 
 
 def remove(doc_id: str) -> None:
-    doc = DOCS[doc_id]
-    _save({k: d for k, d in DOCS.items() if k != doc_id}, doc_id, [], [])
-    if doc.uploaded:
-        doc.path.unlink(missing_ok=True)
+    with LOCK:
+        doc = DOCS.get(doc_id)
+        if doc is None or len(DOCS) == 1:  # already gone, or the last one left
+            return
+        _save({k: d for k, d in DOCS.items() if k != doc_id}, doc_id, [], [])
+        if doc.uploaded:
+            doc.path.unlink(missing_ok=True)
 
 
 def reset() -> None:
     """Back to the original five. The database is emptied, not deleted, because Windows locks open files."""
-    if not changed():
-        return
-    collection = open_collection(config.LIBRARY_DIR)
-    _docs_file().unlink()
-    if ids := collection.get(include=[])["ids"]:
-        collection.delete(ids=ids)
-    for pdf in (config.LIBRARY_DIR / "pdfs").glob("*.pdf"):
-        pdf.unlink()
-    _show(ORIGINALS)
+    with LOCK:
+        if not changed():
+            return
+        collection = open_collection(config.LIBRARY_DIR)
+        _docs_file().unlink()
+        if ids := collection.get(include=[])["ids"]:
+            collection.delete(ids=ids)
+        for pdf in (config.LIBRARY_DIR / "pdfs").glob("*.pdf"):
+            pdf.unlink()
+        _show(ORIGINALS)

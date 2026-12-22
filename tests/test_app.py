@@ -2,7 +2,7 @@
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from bnm_rag import embedder
+from bnm_rag import config, embedder
 from bnm_rag.config import ROOT
 
 
@@ -10,6 +10,7 @@ def page(monkeypatch, models, key=""):
     import streamlit as st
 
     st.cache_data.clear()
+    monkeypatch.setattr(config, "LIBRARY_DIR", ROOT / "data" / "no-library")  # ignore documents changed on this computer
     monkeypatch.setattr(embedder, "ollama_models", lambda: models)
     monkeypatch.setenv("GROQ_API_KEY", key) if key else monkeypatch.delenv("GROQ_API_KEY", raising=False)
     monkeypatch.setattr(st, "secrets", {})
@@ -58,8 +59,7 @@ def test_evaluation_page_has_no_chat_box_so_it_opens_at_the_top(monkeypatch):
     assert any("every model and mode" in s.value for s in app.subheader)
 
 
-def test_upload_is_off_unless_the_page_is_served_to_this_computer_only(monkeypatch):
+def test_every_document_can_be_deleted_and_uploads_are_offered(monkeypatch):
     app = page(monkeypatch, [], key="k")
-    upload = next(b for b in app.sidebar.button if b.label == "Upload documents")
-    assert upload.disabled
-    assert not [b for b in app.sidebar.button if (b.key or "").startswith("delete-")]
+    assert not next(b for b in app.sidebar.button if b.label == "Upload documents").disabled
+    assert len([b for b in app.sidebar.button if (b.key or "").startswith("delete-")]) == 5

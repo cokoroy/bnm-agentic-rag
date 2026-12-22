@@ -28,6 +28,7 @@ class Reranker:
         model, vocab = local_file(RERANK_FILE), local_file("tokenizer.json")
         options = ort.SessionOptions()
         options.intra_op_num_threads = max(1, (os.cpu_count() or 4) // 2)
+        options.enable_cpu_mem_arena = False  # keeps memory low on small servers
         self.session = ort.InferenceSession(model, options, providers=["CPUExecutionProvider"])
         self.inputs = {i.name for i in self.session.get_inputs()}
         self.tokenizer = Tokenizer.from_file(vocab)
