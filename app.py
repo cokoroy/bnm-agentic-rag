@@ -13,6 +13,7 @@ from bnm_rag.answering import normal_rag, source_label
 from bnm_rag.config import CLOUD_MODEL, CLOUD_PREFIX, DOCS, EMBED_MODEL, LLM_MODEL
 from bnm_rag.evaluation import RESULTS_FILE, RETRIEVAL_FILE, load_json, performance
 from bnm_rag.llm import CloudLimitReached, make_llm
+from bnm_rag.look import STYLES, document_table, first_citation, hit_table, mark_citations
 from bnm_rag.pages import page_image
 from bnm_rag.reranker import Reranker
 from bnm_rag.retrieval import Retriever
@@ -21,14 +22,14 @@ AGENTIC, NORMAL, BOTH = "Agentic RAG", "Normal RAG", "Both, side by side"
 LOCAL, CLOUD = "This computer", "Cloud"
 REPO = "https://github.com/cokoroy/bnm-agentic-rag"
 EXAMPLES = [
-    "Within how many working days must a complex complaint be resolved?",
+    "What is the turnaround time for resolving complex complaint cases?",
     "How long must network device logs be kept, and how often must a cyber drill be held?",
     "Is a password alone enough for staff logging in to our most important systems?",
     "What is the current overnight policy rate?",
 ]
-ICONS = {"route": "🧭", "retrieve": "🔎", "grade": "⚖️", "rewrite": "✏️", "answer": "💬", "refuse": "🛑"}
 
-st.set_page_config(page_title="BNM Compliance Assistant", page_icon="📘", layout="wide")
+st.set_page_config(page_title="BNM Compliance Assistant", page_icon="📘", layout="wide", initial_sidebar_state=320)
+st.html(STYLES)
 
 
 @st.cache_resource(show_spinner="Loading the reranker...")
@@ -50,15 +51,14 @@ cached_page_image = st.cache_data(max_entries=64)(page_image)
 
 
 def show_step(step: dict, box) -> None:
-    box.markdown(f"{ICONS.get(step['node'], '•')} **{step['title']}** · {step['seconds']:.1f}s")
+    box.markdown(f"**{step['title']}** · {step['seconds']:.1f} s")
     if step["detail"]:
         box.caption(html.escape(step["detail"], quote=False).replace("\n", "  \n"))
     if step["hits"]:
-        rows = [{"Score": round(h.score, 2), "Source": source_label(h)} for h in step["hits"][:8]]
-        box.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        box.html(hit_table(step["hits"][:8], source_label))
 
 
-def show_sources(result, key: str) -> None:
+def show_sources(result, key: str, page_beside: bool) -> None:
     if not result.cited:
         return
     st.markdown("**Sources**")
@@ -69,16 +69,35 @@ def show_sources(result, key: str) -> None:
         with st.expander(f"[{n}] {source_label(hit)}"):
             st.caption(chunk.section)
             st.markdown(html.escape(chunk.text, quote=False).replace("\n", "  \n"))
-            if chunk.doc_id in DOCS and st.toggle("Show the PDF page", key=f"{key}-{n}"):
+            if chunk.doc_id in DOCS and not page_beside and st.toggle("Show the PDF page", key=f"{key}-{n}"):
                 st.image(cached_page_image(chunk.doc_id, chunk.page, chunk.para, chunk.text))
             if chunk.doc_id in DOCS and DOCS[chunk.doc_id].url:  # uploaded files have no web address
                 st.link_button("Open on bnm.gov.my", f"{DOCS[chunk.doc_id].url}#page={chunk.page}")
 
 
-def show_result(result, key: str) -> None:
-    (st.info if result.refused else st.markdown)(result.answer)
+def show_page(result, key: str) -> None:
+    """The cited PDF page beside the answer, with the paragraph highlighted."""
+    cited = [n for n, hit in enumerate(result.sources, 1) if hit in result.cited and hit.chunk.doc_id in DOCS]
+    if not cited:
+        return
+    first = first_citation(result)
+    n = cited[0]
+    panel = st.container(key=f"panel-page-{key}", border=True)
+    panel.markdown("**From the policy**")
+    if len(cited) > 1:
+        n = panel.radio("Source page", cited, index=cited.index(first) if first in cited else 0, horizontal=True, format_func=lambda n: f"[{n}]", key=f"shown-{key}")
+    chunk = result.sources[n - 1].chunk
+    panel.caption(source_label(result.sources[n - 1]))
+    panel.image(cached_page_image(chunk.doc_id, chunk.page, chunk.para, chunk.text), width="stretch")
+
+
+def show_result(result, key: str, page_beside: bool = False) -> None:
+    if result.refused:
+        st.info(result.answer)
+    else:
+        st.markdown(mark_citations(result))
     st.caption(f"{result.seconds:.1f} seconds")
-    show_sources(result, key)
+    show_sources(result, key, page_beside)
 
 
 def history_text(turns: list[dict]) -> str:
@@ -111,46 +130,60 @@ def ask(question: str, mode: str, llm, doc_ids: list[str], history: str):
     else:
         result = normal_rag(question, retriever(), llm, doc_ids, on_token, on_step)
     status.update(label=f"{label}: {len(result.steps)}", state="complete", expanded=False)
-    slot.markdown(result.answer)
+    slot.markdown(mark_citations(result))
     return result
 
 
-def columns_for(modes: list[str]):
-    return st.columns(len(modes), gap="large") if len(modes) > 1 else [st.container()]
+def answer_columns():
+    """Two modes share the width. One mode leaves the right side for the cited page."""
+    return st.columns(2, gap="large")
+
+
+def show_question(question: str, key: str) -> None:
+    st.container(key=f"ask-{key}").markdown(question)
 
 
 def chat_tab(mode: str, llm, doc_ids: list[str]) -> None:
     turns = st.session_state.setdefault("turns", [])
     if not turns:
-        st.write("Ask about the policies in the sidebar. Every answer names its paragraph and page.")
-        for i, example in enumerate(EXAMPLES):
-            if st.button(example, key=f"example-{i}"):
-                st.session_state.pending = example
-                st.rerun()
+        st.header("What do you want to check?")
+        left, right = st.columns([5, 6], gap="medium")
+        with left.container(key="panel-examples", border=True, gap="xxsmall"):
+            st.markdown("**Try asking**")
+            for i, example in enumerate(EXAMPLES):
+                if st.button(example, key=f"example-{i}", type="tertiary", width="stretch"):
+                    st.session_state.pending = example
+                    st.rerun()
+        with right.container(key="panel-policies", border=True):
+            st.markdown("**Policies being searched**")
+            st.html(document_table([DOCS[d] for d in doc_ids]))
     for i, turn in enumerate(turns):
-        st.chat_message("user").write(turn["question"])
-        with st.chat_message("assistant"):
-            for column, (name, result) in zip(columns_for(list(turn["results"])), turn["results"].items()):
-                with column:
-                    if len(turn["results"]) > 1:
-                        st.subheader(name)
-                    with st.expander(f"Steps: {len(result.steps)}"):
-                        for step in result.steps:
-                            show_step(step, st)
-                    show_result(result, f"{i}-{name}")
+        show_question(turn["question"], str(i))
+        columns = answer_columns()
+        beside = i == len(turns) - 1 and len(turn["results"]) == 1  # older answers keep a switch for the page
+        for column, (name, result) in zip(columns, turn["results"].items()):
+            with column:
+                if len(turn["results"]) > 1:
+                    st.subheader(name)
+                with st.expander(f"Steps: {len(result.steps)}"):
+                    for step in result.steps:
+                        show_step(step, st)
+                show_result(result, f"{i}-{name}", beside)
+                if beside:
+                    with columns[1]:
+                        show_page(result, f"{i}-{name}")
 
     question = st.session_state.pop("pending", None) or st.session_state.pop("typed", None)
     if not question:
         return
-    st.chat_message("user").write(question)
+    show_question(question, "new")
     modes = [NORMAL, AGENTIC] if mode == BOTH else [mode]
     results = {}
-    with st.chat_message("assistant"):
-        for column, name in zip(columns_for(modes), modes):
-            with column:
-                if len(modes) > 1:
-                    st.subheader(name)
-                results[name] = ask(question, name, llm, doc_ids, history_text(turns))
+    for column, name in zip(answer_columns(), modes):
+        with column:
+            if len(modes) > 1:
+                st.subheader(name)
+            results[name] = ask(question, name, llm, doc_ids, history_text(turns))
     turns.append({"question": question, "results": results})
     st.rerun()
 
@@ -329,7 +362,7 @@ def document_list() -> list[str]:
     rows = st.container(gap="xxsmall")
     for doc in list(DOCS.values()):
         about = ", ".join(filter(None, [doc.title, doc.reference, f"issued {doc.issued}" if doc.issued else "issue date not found"]))
-        left, right = rows.columns([6, 1], vertical_alignment="center")
+        left, right = rows.container(key=f"doc-{doc.id}").columns([6, 1], vertical_alignment="center")
         if right.button("", icon=":material/delete:", key=f"delete-{doc.id}", type="tertiary", help=f"Delete {doc.title}", disabled=len(DOCS) == 1):
             delete_dialog(doc.id)
         if left.checkbox(doc.title, value=True, help=about):
@@ -343,7 +376,6 @@ def sidebar() -> tuple[str, str | None, list[str], str]:
     """Returns the mode, the model (None when it cannot run), the documents and why it cannot run."""
     local, key, problem = local_models(), os.getenv("GROQ_API_KEY"), ""
     with st.sidebar:
-        st.title("BNM Compliance Assistant")
         mode = st.radio("Mode", [AGENTIC, NORMAL, BOTH], help="Normal RAG searches once. Agentic RAG plans, checks and retries.")
         place = st.radio(
             "Run on", [LOCAL, CLOUD], index=0 if local or not key else 1, horizontal=True,

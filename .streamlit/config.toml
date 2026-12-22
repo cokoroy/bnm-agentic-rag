@@ -1,8 +1,27 @@
 [browser]
 gatherUsageStats = false
 
+[client]
+toolbarMode = "minimal"
+
 [server]
 maxUploadSize = 20
 
 [theme]
-primaryColor = "#1F5FA8"
+base = "light"
+primaryColor = "#0F7B5F"
+backgroundColor = "#F4F8F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C2321"
+borderColor = "#CFDDD6"
+linkColor = "#0F7B5F"
+font = "'Libre Franklin', 'Segoe UI', sans-serif:https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap"
+baseFontSize = 15
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+headingFontSizes = ["1.6rem", "1.3rem", "1.15rem", "1.05rem", "1rem", "0.9rem"]
+baseRadius = "9px"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F8F5"
