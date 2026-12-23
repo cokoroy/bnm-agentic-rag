@@ -60,7 +60,7 @@ def logo() -> str:
 STYLES = """<style>
 [data-testid="stHeader"],[data-testid="stSidebarHeader"]{background:#0F7B5F;height:3.75rem;min-height:3.75rem;color:#fff;}
 [data-testid="stHeader"] button,[data-testid="stHeader"] svg,[data-testid="stSidebarHeader"] button{color:#fff;fill:#fff;}
-[data-testid="stSidebarHeader"]{margin-bottom:1rem;padding:0;box-shadow:-2rem 0 #0F7B5F,2rem 0 #0F7B5F;}
+[data-testid="stSidebarHeader"]{position:sticky;top:0;z-index:2;margin-bottom:1rem;padding:0;box-shadow:-2rem 0 #0F7B5F,2rem 0 #0F7B5F;}
 [data-testid="stSidebarHeader"]::before{content:"BNM Compliance Assistant";font-weight:700;font-size:1rem;white-space:nowrap;
   padding-left:2.8rem;line-height:2.4rem;background:LOGO left center/2.4rem no-repeat;}
 [data-testid="stSidebarHeader"] span,[data-testid="stHeader"] span{color:#fff!important;}
@@ -70,6 +70,9 @@ STYLES = """<style>
 [data-testid="stBottomBlockContainer"]{max-width:1360px;padding-top:.5rem;padding-bottom:1.25rem;}
 
 [data-testid="stSidebar"] [class*="st-key-doc-"]{border-top:1px solid #DDE9E2;padding:.15rem 0;}
+[class*="st-key-doc-"] [data-testid="stHorizontalBlock"]{flex-wrap:nowrap;}
+[class*="st-key-doc-"] [data-testid="stColumn"]{min-width:0;}
+[class*="st-key-doc-"] [data-testid="stColumn"]:last-child{flex:0 0 2.2rem;}
 [class*="st-key-doc-"] label p{white-space:normal!important;line-height:1.35;}
 
 .plain{width:100%;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums;}
